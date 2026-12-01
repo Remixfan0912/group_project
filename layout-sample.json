@@ -1,0 +1,44 @@
+{
+    "canvas": {
+        "width": 800,
+        "height": 500
+    },
+    "lifelines": {
+        "L1": {
+            "x": 160,
+            "y": 24,
+            "width": 110,
+            "height": 36,
+            "endY": 470
+        },
+        "L2": {
+            "x": 455,
+            "y": 24,
+            "width": 110,
+            "height": 36,
+            "endY": 470
+        }
+    },
+    "messages": {
+        "M1": {
+            "fromX": 160,
+            "toX": 455,
+            "y": 125
+        },
+        "M2": {
+            "fromX": 455,
+            "toX": 455,
+            "y": 240,
+            "side": "right"
+        },
+        "M3": {
+            "fromX": 455,
+            "toX": 160,
+            "y": 360
+        }
+    },
+    "fragments": {},
+    "operands": {},
+    "references": {},
+    "activations": {}
+}

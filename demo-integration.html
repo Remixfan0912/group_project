@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sequence Diagram Integration Test</title>
+
+    <style>
+        body {
+            margin: 24px;
+            background: white;
+            color: black;
+            font-family: Arial, sans-serif;
+        }
+
+        svg {
+            border: 1px solid #ccc;
+            background: white;
+            max-width: 100%;
+        }
+
+        #status {
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Sequence Diagram Integration Test</h1>
+
+    <p id="status">Loading...</p>
+
+    <svg id="diagram"></svg>
+
+    <script type="module">
+
+        import { renderMessages }
+            from './src/layoutAdapter.js';
+
+        const svg = document.getElementById('diagram');
+        const status = document.getElementById('status');
+
+        const ns = 'http://www.w3.org/2000/svg';
+
+        function createNode(tag, attributes) {
+
+            const node = document.createElementNS(ns, tag);
+
+            for (const [key, value] of Object.entries(attributes)) {
+                node.setAttribute(key, value);
+            }
+
+            svg.appendChild(node);
+
+            return node;
+        }
+
+        async function loadJson(path) {
+
+            const response = await fetch(path);
+
+            if (!response.ok) {
+                throw new Error(`Cannot load ${path}`);
+            }
+
+            return response.json();
+        }
+
+        async function main() {
+
+            const model = await loadJson(
+                './src/parser/diagram-output.json'
+            );
+
+            const layout = await loadJson(
+                './layout-sample.json'
+            );
+
+            svg.setAttribute(
+                'width', layout.canvas.width
+            );
+
+            svg.setAttribute(
+                'height', layout.canvas.height
+            );
+
+            svg.setAttribute(
+                'viewBox',
+                `0 0 ${layout.canvas.width} ${layout.canvas.height}`
+            );
+
+            // Temporary lifelines for integration testing.
+
+            for (const lifeline of model.lifelines) {
+
+                const p = layout.lifelines[lifeline.id];
+
+                if (!p) {
+                    throw new Error(
+                        `Missing lifeline layout: ${lifeline.id}`
+                    );
+                }
+
+                createNode('rect', {
+                    x: p.x - p.width / 2,
+                    y: p.y,
+                    width: p.width,
+                    height: p.height,
+                    fill: 'white',
+                    stroke: 'black'
+                });
+
+                const text = createNode('text', {
+                    x: p.x,
+                    y: p.y + p.height / 2 + 5,
+                    'text-anchor': 'middle',
+                    'font-size': 14
+                });
+
+                text.textContent = lifeline.displayName;
+
+                createNode('line', {
+                    x1: p.x,
+                    x2: p.x,
+                    y1: p.y + p.height,
+                    y2: p.endY,
+                    stroke: 'black',
+                    'stroke-dasharray': '5 5'
+                });
+            }
+
+            const groups = renderMessages(
+                svg, model, layout
+            );
+
+            status.textContent =
+                `PASS: ${groups.length} messages rendered`;
+        }
+
+        main().catch(error => {
+            status.textContent = `FAIL: ${error.message}`;
+            console.error(error);
+        });
+
+    </script>
+
+</body>
+</html>

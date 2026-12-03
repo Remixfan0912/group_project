@@ -162,15 +162,58 @@ public class DiagramModelBuilderTest {
         check("Nested ALT type",
             f.getFragment("F2").type == FragmentType.ALT);
 
-        DiagramModel g = build("i1 seq i2.C");
+    DiagramModel g = build("i1 seq i2.C");
 
-        check("SEQ message count",
-            g.messages.size() == 2);
+    check("SEQ message count",
+        g.messages.size() == 2);
 
-        check("SEQ message order",
-            g.rootElementIds.equals(
-                List.of("M1", "M2")
-            ));
+    check("SEQ fragment count",
+        g.fragments.size() == 1);
+
+    check("SEQ fragment type",
+        g.getFragment("F1").type == FragmentType.SEQ);
+
+    check("SEQ operand count",
+        g.getFragment("F1").operands.size() == 2);
+
+    check("SEQ root element",
+        g.rootElementIds.equals(List.of("F1")));
+
+    check("SEQ first operand",
+        g.getFragment("F1").operands.get(0)
+            .elementIds.equals(List.of("M1")));
+
+    check("SEQ second operand",
+        g.getFragment("F1").operands.get(1)
+            .elementIds.equals(List.of("M2")));
+
+    DiagramModel strictModel =
+        build("i1 strict i2.C");
+
+    check("STRICT message count",
+        strictModel.messages.size() == 2);
+
+    check("STRICT fragment count",
+        strictModel.fragments.size() == 1);
+
+    check("STRICT fragment type",
+        strictModel.getFragment("F1").type
+            == FragmentType.STRICT);
+
+    check("STRICT operand count",
+        strictModel.getFragment("F1")
+            .operands.size() == 2);
+
+    check("STRICT root element",
+        strictModel.rootElementIds.equals(List.of("F1")));
+
+    check("STRICT first operand",
+        strictModel.getFragment("F1").operands.get(0)
+            .elementIds.equals(List.of("M1")));
+
+    check("STRICT second operand",
+        strictModel.getFragment("F1").operands.get(1)
+            .elementIds.equals(List.of("M2")));
 
         DiagramModel h =
             build("(i1.C) >> (i2.C)");

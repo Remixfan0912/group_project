@@ -174,6 +174,60 @@ public class JsonExporterTest {
                 + "\"name\":\"Login\"}]"
             ));
 
+                // STRICT fragment export test
+        DiagramModel strictModel = builder.build(
+            "SD4", "Strict Test",
+            new Parser("i1 strict i2.C").parse()
+        );
+
+        String strictJson = JsonExporter.export(strictModel);
+
+        check("STRICT fragment export",
+            strictJson.contains("\"type\":\"STRICT\""));
+
+        check("STRICT root element",
+            strictJson.contains("\"rootElementIds\":[\"F1\"]"));
+
+        check("STRICT first operand",
+            strictJson.contains("\"elementIds\":[\"M1\"]"));
+
+        check("STRICT second operand",
+            strictJson.contains("\"elementIds\":[\"M2\"]"));
+
+
+        // SEQ fragment export test
+        DiagramModel seqModel = builder.build(
+            "SD5", "Sequence Test",
+            new Parser("i1 seq i2.C").parse()
+        );
+
+        String seqJson = JsonExporter.export(seqModel);
+
+        check("SEQ fragment export",
+            seqJson.contains("\"type\":\"SEQ\""));
+
+        check("SEQ root element",
+            seqJson.contains("\"rootElementIds\":[\"F1\"]"));
+
+        check("SEQ first operand",
+            seqJson.contains("\"elementIds\":[\"M1\"]"));
+
+        check("SEQ second operand",
+            seqJson.contains("\"elementIds\":[\"M2\"]"));
+
+
+        // Export additional integration test files
+        Files.writeString(
+            Path.of("strict-output.json"),
+            strictJson,
+            StandardCharsets.UTF_8
+        );
+
+        Files.writeString(
+            Path.of("seq-output.json"),
+            seqJson,
+            StandardCharsets.UTF_8
+        );
         Path output = Path.of("diagram-output.json");
 
         Files.writeString(

@@ -1,0 +1,54 @@
+
+{
+    "canvas": {
+        "width": 800,
+        "height": 560
+    },
+    "diagramFrame": {
+        "x": 15,
+        "y": 15,
+        "width": 770,
+        "height": 530
+    },
+    "lifelines": {
+        "L1": {
+            "x": 160,
+            "y": 60,
+            "width": 110,
+            "height": 36,
+            "endY": 510
+        },
+        "L2": {
+            "x": 455,
+            "y": 60,
+            "width": 110,
+            "height": 36,
+            "endY": 510
+        }
+    },
+    "messages": {
+        "M1": {
+            "fromX": 160,
+            "toX": 455,
+            "y": 220
+        },
+        "M2": {
+            "fromX": 455,
+            "toX": 160,
+            "y": 380
+        }
+    },
+    "fragments": {
+        "F1": {
+            "x": 65,
+            "y": 130,
+            "width": 670,
+            "height": 330,
+            "dividers": [295],
+            "guards": []
+        }
+    },
+    "operands": {},
+    "references": {},
+    "activations": {}
+}

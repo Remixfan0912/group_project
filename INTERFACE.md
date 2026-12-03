@@ -310,20 +310,66 @@ yet been integrated with the renderer.
 
 ## 13. Integration Status
 
-Completed:
+### Completed
 
-- Process Algebra parsing
+- Process Algebra tokenization
+- Recursive descent parsing
 - AST generation
 - Diagram Model generation
 - Metadata registry
 - JSON export
 - Model validation
-- Basic JavaScript message adapter
-- Browser message rendering test
+- JavaScript message adapter
+- Part B message rendering integration
+- Part C basic graphics integration
+- Part D combined fragment and frame integration
+- Nested combined fragment rendering
+- Strict and seq fragment rendering
+- Browser-based SVG rendering
+- Sample layout integration
+- Main web interface integration
+- Full sequence diagram rendering through index.html
+- JSON model and layout loading through main.js
+- Basic and full diagram rendering mode switching
+- JavaScript module loading consolidation
+- Browser console error checks
 
-Pending:
+### Testing Results
 
-- Final external layout format
-- Part C renderer integration
-- Part D renderer integration
-- Full system testing
+- DiagramModelBuilderTest: 45/45 passed
+- JsonExporterTest: 35/35 passed
+- Part C Basic Graphics: 7/7 passed
+- Part D Gate Test: 4/4 passed
+- Part D Validation Test: 12/12 passed
+- Part D Regression Tests: 34/34 passed
+- Part D visual rendering tests: passed
+- Browser integration demos: passed
+- Main web interface rendering test: passed
+- Basic and nested activation sample switching: passed
+- Full sequence diagram rendering test: passed
+- Post-integration regression tests for Parts C and D: passed
+- Browser console check: no errors observed
+
+### Pending
+
+- Final external layout format confirmation
+- Integration with the external layout module
+- Live Process Algebra input and Java parser integration, if required
+- Final full-system regression testing with external layout data
+- Team review and interface confirmation
+
+### Scope
+
+The renderer consumes diagram model data and
+externally supplied layout coordinates.
+
+The current web interface supports basic sample
+diagrams and full sequence diagram rendering
+using exported JSON model data and sample layout
+coordinates.
+
+The Java parser currently operates separately
+from the browser interface.
+
+Automatic layout calculation is outside the
+scope of the rendering module.

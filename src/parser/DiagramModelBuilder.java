@@ -53,16 +53,26 @@ public class DiagramModelBuilder {
             case TERMINAL:
                 break;
 
-            case STRICT:
-            case SEQ:
-            case CHAIN:
-            case GROUP:
-
+        case STRICT:
+            if ("strict".equals(node.value)) {
+                addFragment(node, target);
+            } else {
                 for (ASTNode child : node.children) {
                     visit(child, target);
                 }
+            }
+            break;
 
-                break;
+        case SEQ:
+            addFragment(node, target);
+            break;
+
+        case CHAIN:
+        case GROUP:
+            for (ASTNode child : node.children) {
+                visit(child, target);
+            }
+            break;
 
             case ALT:
             case PAR:
@@ -129,8 +139,10 @@ public class DiagramModelBuilder {
         model.addFragment(fragment);
         target.add(id);
 
-        if (node.type == ASTNodeType.ALT
-                || node.type == ASTNodeType.PAR) {
+    if (node.type == ASTNodeType.ALT
+            || node.type == ASTNodeType.PAR
+            || node.type == ASTNodeType.STRICT
+            || node.type == ASTNodeType.SEQ) {
 
             for (int i = 0;
                     i < node.children.size(); i++) {

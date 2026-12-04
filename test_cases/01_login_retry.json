@@ -1,0 +1,42 @@
+{
+  "title": "Login and Retry Flow",
+  "description": "Core authentication workflow demonstrating strict sequencing, bounded loop, optional guard, guarded alt branches, ref, raise, call/return/combined natures, and transition actions.",
+  "expression": "i1 >> (loop(1, 3)[retry]: (i2 >> (opt[valid]: i3))) >> ([ok] ref SessionStart alt [not ok] raise[AuthFailed])",
+  "lifeline_roles": {
+    "Client": "actor",
+    "AuthService": "participant",
+    "UserDB": "database"
+  },
+  "git": {
+    "i1": {
+      "guard": "",
+      "caller": "Client",
+      "nature": "call",
+      "callee": "AuthService",
+      "operation": "login",
+      "inputs": ["user", "pwd"],
+      "outputs": [],
+      "actions": ""
+    },
+    "i2": {
+      "guard": "",
+      "caller": "AuthService",
+      "nature": "combined",
+      "callee": "UserDB",
+      "operation": "verify",
+      "inputs": ["user"],
+      "outputs": ["ok"],
+      "actions": ""
+    },
+    "i3": {
+      "guard": "ok",
+      "caller": "AuthService",
+      "nature": "return",
+      "callee": "Client",
+      "operation": "issueToken",
+      "inputs": [],
+      "outputs": ["token"],
+      "actions": "logSuccess()"
+    }
+  }
+}

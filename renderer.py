@@ -103,7 +103,10 @@ class _SequenceDiagram:
         label = entry["label"]
         outputs = ", ".join(entry["outputs"])
         if nature == "combined" and outputs:
-            label = label.removesuffix(f": {outputs}")
+            if label.endswith(f": {outputs}"):
+                label = label.removesuffix(f": {outputs}")
+            elif not entry.get("operation"):
+                label = f"[{entry['guard']}]" if entry.get("guard") else "call"
         label = _literal(label, wrap=True)
         if nature == "return":
             self.lines.append(f"{caller} --> {callee} : {label}")
@@ -204,7 +207,15 @@ def render_plantuml(document):
     if document.get("schema_version") != "1.0":
         raise ValueError("Expected schema_version '1.0'")
     diagram = _SequenceDiagram(document)
-    diagram.node(document["ast"], {})
+    calls = {}
+    diagram.node(document["ast"], calls)
+    unclosed = [
+        (opened_at, receiver)
+        for receiver, pending in calls.items()
+        for _, opened_at in pending
+    ]
+    for _, receiver in sorted(unclosed, reverse=True):
+        diagram.lines.append(f"deactivate {receiver}")
     return "\n".join([*diagram.lines, "@enduml", ""])
 
 

@@ -1,0 +1,23 @@
+{
+  "title": "Nested E-Commerce Checkout (All Combined Fragments & Strict/Seq)",
+  "description": "Deeply nested checkout flow exercising strict vs weak sequencing, par, critical, break, assert, neg, ignore, consider, and termination markers (0, ◉).",
+  "expression": "(strict: i1 >> (assert[total > 0]: ((i2 par i3) >> (break[out_of_stock]: (i4 >> 0)) >> (critical: (consider[i5, i6]: (i5 >> (neg: i5) >> i6)))))) >> (seq: (ignore[i7]: (i7 seq i8))) >> ◉",
+  "lifeline_roles": {
+    "Shopper": "actor",
+    "CheckoutAPI": "boundary",
+    "Inventory": "control",
+    "PaymentGW": "entity",
+    "LedgerDB": "database",
+    "Notifier": "participant"
+  },
+  "git": {
+    "i1": ["", "Shopper", "call", "CheckoutAPI", "submitOrder", ["cartId", "total"], [], ""],
+    "i2": ["", "CheckoutAPI", "combined", "Inventory", "reserveStock", ["cartId"], ["reserved"], ""],
+    "i3": ["", "CheckoutAPI", "combined", "PaymentGW", "preAuth", ["total"], ["authCode"], ""],
+    "i4": ["!reserved", "CheckoutAPI", "return", "Shopper", "rejectOrder", [], ["OUT_OF_STOCK"], "releaseHold()"],
+    "i5": ["", "CheckoutAPI", "call", "LedgerDB", "debitAccount", ["authCode", "total"], [], "lockRow()"],
+    "i6": ["committed", "LedgerDB", "return", "CheckoutAPI", "confirmDebit", [], ["receiptId"], "unlockRow()"],
+    "i7": ["", "CheckoutAPI", "combined", "Notifier", "sendHeartbeat", [], ["pong"], ""],
+    "i8": ["", "CheckoutAPI", "return", "Shopper", "orderConfirmed", [], ["receiptId"], ""]
+  }
+}

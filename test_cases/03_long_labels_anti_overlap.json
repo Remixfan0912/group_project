@@ -1,0 +1,19 @@
+{
+  "title": "Long Labels Anti-Overlap & Special Character Escaping",
+  "description": "Stress test with 5 lifelines, long parameterized labels (>70 chars), and PlantUML/Creole special characters (<, >, [, ], &, %, _, *, quotes).",
+  "expression": "i1 >> i2 >> (opt[risk_score < 80 && tier != \"blocked\"]: (i3 >> i4)) >> i5",
+  "lifeline_roles": {
+    "WebClient": "actor",
+    "APIGateway": "boundary",
+    "OrderService": "control",
+    "RiskEngine": "entity",
+    "PaymentProvider": "participant"
+  },
+  "git": {
+    "i1": ["session_valid && quota < 100%", "WebClient", "call", "APIGateway", "create_international_settlement_order", ["merchant_id", "currency_code", "amount_cents", "idempotency_key"], [], ""],
+    "i2": ["", "APIGateway", "call", "OrderService", "validate_and_enrich_payload", ["payload<OrderDTO>", "headers[0]"], [], ""],
+    "i3": ["", "OrderService", "combined", "RiskEngine", "evaluate_fraud_rules", ["customer_tier", "ip_address", "velocity_1h"], ["risk_score", "decision_flag"], "audit_log(\"risk_checked\")"],
+    "i4": ["decision_flag == \"ALLOW\"", "OrderService", "combined", "PaymentProvider", "capture_settlement_funds", ["tx_id", "amount_cents", "fee_rate * 100%"], ["settlement_ref"], ""],
+    "i5": ["", "APIGateway", "return", "WebClient", "respond_order_created", [], ["order_id", "settlement_ref"], ""]
+  }
+}

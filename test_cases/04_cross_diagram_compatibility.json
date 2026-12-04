@@ -1,0 +1,17 @@
+{
+  "title": "Cross-Diagram Compatibility (SMD & AD Attributes)",
+  "description": "Exercises SMDattrib (defer, invariant), ADattrib (swimlanes, inlane, interrupt, catch, activityFinal), fork/join, pseudo(...), and continuation markers (C, ©).",
+  "expression": "pseudo(initial) >> ([defer(cancel), invariant(balance >= 0)]: i1) >> ([swimlanes(FrontOffice, BackOffice), inlane(BackOffice)]: (([fork]: (i2 par i3)) >> ([join]: pseudo(choice, retry < 3)))) >> ([interrupt(timeout), catch(TimeoutError)]: (i4 alt C)) >> ([activityFinal]: ©)",
+  "lifeline_roles": {
+    "Customer": "actor",
+    "Portal": "boundary",
+    "Worker": "control",
+    "Ledger": "database"
+  },
+  "git": {
+    "i1": ["", "Customer", "call", "Portal", "requestTransfer", ["amount"], [], ""],
+    "i2": ["", "Portal", "combined", "Worker", "checkCompliance", ["amount"], ["passed"], ""],
+    "i3": ["", "Portal", "combined", "Ledger", "checkBalance", ["amount"], ["sufficient"], ""],
+    "i4": ["passed && sufficient", "Portal", "return", "Customer", "confirmTransfer", [], ["txHash"], ""]
+  }
+}

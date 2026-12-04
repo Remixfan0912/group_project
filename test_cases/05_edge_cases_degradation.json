@@ -1,0 +1,14 @@
+{
+  "title": "Edge Cases & Graceful Degradation",
+  "description": "Tests dot (.) and strict keywords, unbounded loop(0, *), guardless loop/opt, self-call, empty-operation combined return, and unresolved interaction degradation.",
+  "expression": "i1 . i2 strict (loop(0, *): (opt: i3)) >> (loop: missing_step) >> i4",
+  "lifeline_roles": {
+    "Worker": "control"
+  },
+  "git": {
+    "i1": ["", "Worker", "call", "Worker", "selfInit", [], [], ""],
+    "i2": ["", "Worker", "return", "Worker", "initDone", [], ["ready"], ""],
+    "i3": ["", "Worker", "combined", "Worker", "", [], ["tick_ok"], ""],
+    "i4": ["", "Worker", "combined", "Worker", "shutdown", [], [], ""]
+  }
+}

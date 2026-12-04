@@ -57,6 +57,7 @@ def run_pipeline(
     *,
     title: str | None = None,
     lifeline_roles: Mapping[str, str] | None = None,
+    external_layout: Mapping[str, Any] | None = None,
     strict_git: bool = False,
 ) -> tuple[dict[str, Any], str]:
     """Run Module 1 (parser) -> Module 2 (renderer) and return ``(ast_doc, puml)``."""
@@ -65,6 +66,7 @@ def run_pipeline(
         git_table,
         title=title,
         lifeline_roles=lifeline_roles,
+        external_layout=external_layout,
         strict_git=strict_git,
     )
     plantuml = puml_renderer.render_plantuml(document)
@@ -154,6 +156,7 @@ def run_case_file(
         spec.get("git"),
         title=spec.get("title"),
         lifeline_roles=spec.get("lifeline_roles"),
+        external_layout=spec.get("external_layout"),
         strict_git=strict_git,
     )
     render_model: dict[str, Any] | None = None

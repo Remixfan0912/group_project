@@ -41,6 +41,10 @@
     "layout_hints": {
       "$ref": "#/$defs/LayoutHints",
       "description": "Optional precomputed layout metrics to assist the renderer with anti-overlap horizontal spacing and visual styling."
+    },
+    "external_layout": {
+      "$ref": "#/$defs/ExternalLayout",
+      "description": "Optional externally supplied placement, lifeline order/coordinates, diagram frame toggle, explicit activation bars, and notes (renderer obeys these without fabricating layout or activations)."
     }
   },
   "$defs": {
@@ -153,6 +157,15 @@
             "null"
           ],
           "description": "Optional swimlane hint from ADattrib (swimlanes/inlane)."
+        },
+        "x": {
+          "type": "number",
+          "description": "Optional externally supplied horizontal center coordinate in SVG pixels."
+        },
+        "header_width": {
+          "type": "number",
+          "minimum": 40,
+          "description": "Optional externally supplied participant header box width in SVG pixels."
         }
       }
     },
@@ -184,8 +197,7 @@
         },
         "caller": {
           "type": "string",
-          "minLength": 1,
-          "description": "Xi: Source lifeline ID."
+          "description": "Xi: Source lifeline ID (empty string allowed for UML 'found' messages)."
         },
         "nature": {
           "type": "string",
@@ -198,8 +210,29 @@
         },
         "callee": {
           "type": "string",
-          "minLength": 1,
-          "description": "Gamma: Target lifeline ID."
+          "description": "Gamma: Target lifeline ID (empty string allowed for UML 'lost' messages)."
+        },
+        "message_type": {
+          "type": "string",
+          "enum": [
+            "synchronous",
+            "asynchronous",
+            "reply",
+            "self",
+            "create",
+            "destroy",
+            "found",
+            "lost"
+          ],
+          "description": "UML 2.5.1 graphical message arrow notation."
+        },
+        "self_side": {
+          "type": "string",
+          "enum": [
+            "right",
+            "left"
+          ],
+          "description": "Optional bend direction for self-messages."
         },
         "operation": {
           "type": "string",
@@ -279,6 +312,91 @@
         "max_fragment_depth": {
           "type": "integer",
           "minimum": 0
+        }
+      }
+    },
+    "ExternalLayout": {
+      "type": "object",
+      "description": "Externally provided layout and graphical metadata consumed directly by the renderer.",
+      "additionalProperties": false,
+      "properties": {
+        "lifeline_order": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Explicit left-to-right lifeline ordering supplied by an external layout module."
+        },
+        "lifeline_x": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          },
+          "description": "Map of lifeline ID to explicit horizontal center X coordinate in SVG units."
+        },
+        "show_diagram_frame": {
+          "type": "boolean",
+          "description": "Whether to render the outer UML 'sd <title>' diagram frame."
+        },
+        "activations": {
+          "type": "array",
+          "description": "Explicit execution specification intervals; renderer does not invent activations when omitted.",
+          "items": {
+            "type": "object",
+            "required": [
+              "lifeline",
+              "start",
+              "end"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "lifeline": {
+                "type": "string",
+                "minLength": 1
+              },
+              "start": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Interaction ID where activation starts."
+              },
+              "end": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Interaction ID where activation ends."
+              },
+              "level": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Optional nesting depth (0 = outer, 1+ = nested execution bar)."
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "description": "Explicit UML notes or constraints attached to lifelines or interactions.",
+          "items": {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "target": {
+                "type": "string",
+                "description": "Lifeline ID (optional; spans diagram if omitted)."
+              },
+              "after": {
+                "type": "string",
+                "description": "Interaction ID after which to place the note."
+              }
+            }
+          }
         }
       }
     },

@@ -1,0 +1,67 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T082840Z-P18-b1e71c4780",
+  "event_type": "change_published",
+  "group_id": "G01",
+  "person_id": "P18",
+  "created_at": "2026-12-04T08:28:40.010220Z",
+  "related_events": [],
+  "change_id": "C-P18-dc86e1d989",
+  "branch": "people/P18/parser-ast",
+  "commit": "1e133b321183927ef68e5ea33768f183eb2f5190",
+  "summary": "Add browser-based pure black-and-white UML 2.5.1 SVG renderer, all 8 UML arrow styles, external layout/activation interface, and revised BNF updates",
+  "base_commit": "05b747b6dc775c0e9b79f0fe573797eaa508fde6",
+  "files_changed": [
+    "README.md",
+    "examples/bw-all-8-arrows.svg",
+    "examples/bw-external-layout.svg",
+    "examples/bw-login-retry.svg",
+    "main.py",
+    "parser.py",
+    "schema.json",
+    "tests/test_parser.py",
+    "tests/test_web_renderer.mjs",
+    "web/index.html",
+    "web/src/app.js",
+    "web/src/demos.js",
+    "web/src/layout.js",
+    "web/src/paParser.js",
+    "web/src/renderer.js",
+    "web/src/svgPrimitives.js"
+  ],
+  "interface_changes": [
+    "Add web/ (index.html + ES modules paParser.js, svgPrimitives.js, layout.js, renderer.js, demos.js, app.js) rendering pure black-and-white UML 2.5.1 SVG diagrams directly in browser; extend schema.json v1.0 & parser.py with external_layout, message_type (all 8 UML styles), alt [c1, c2], and loop(max)"
+  ],
+  "tests_run": [
+    "[\"C:\\\\Users\\\\\\u6f58\\u5efa\\u5b8f\\\\OneDrive\\\\\\u684c\\u9762\\\\115-1\\\\AIAP\\\\yunx\\\\groupctl-ai-collaboration\\\\.venv\\\\Scripts\\\\python.exe\", \"-m\", \"unittest\", \"discover\", \"-s\", \"tests\", \"-v\"]"
+  ],
+  "known_issues": [
+    "Browser ES module viewer (web/index.html) should be served via a local static server such as python -m http.server; Node.js test suite is run separately with node --test tests/test_web_renderer.mjs"
+  ],
+  "proposed_for_integration": true,
+  "validation": {
+    "automated_result": "pass",
+    "results": [
+      {
+        "argv": [
+          "C:\\Users\\潘建宏\\OneDrive\\桌面\\115-1\\AIAP\\yunx\\groupctl-ai-collaboration\\.venv\\Scripts\\python.exe",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "exit_code": 0,
+        "stdout": "[OK] 01_login_retry.json | lifelines=3 interactions=3 warnings=0 -> 01_login_retry.puml, 01_login_retry.ast.json\n[OK] 02_nested_checkout_fragments.json | lifelines=6 interactions=8 warnings=0 -> 02_nested_checkout_fragments.puml, 02_nested_checkout_fragments.ast.json\n[OK] 03_long_labels_anti_overlap.json | lifelines=5 interactions=5 warnings=0 -> 03_long_labels_anti_overlap.puml, 03_long_labels_anti_overlap.ast.json\n[OK] 04_cross_diagram_compatibility.json | lifelines=4 interactions=4 warnings=8 -> 04_cross_diagram_compatibility.puml, 04_cross_diagram_compatibility.ast.json\n[OK] 05_edge_cases_degradation.json | lifelines=1 interactions=4 warnings=1 -> 05_edge_cases_degradation.puml, 05_edge_cases_degradation.ast.json\n",
+        "stderr": "test_all_combined_fragments (test_parser.ProcessAlgebraParserTests.test_all_combined_fragments) ... ok\ntest_cli_entrypoint (test_parser.ProcessAlgebraParserTests.test_cli_entrypoint) ... ok\ntest_cross_diagram_attributes_and_pseudo_nodes (test_parser.ProcessAlgebraParserTests.test_cross_diagram_attributes_and_pseudo_nodes) ... ok\ntest_dot_and_keyword_strict_and_explicit_frames (test_parser.ProcessAlgebraParserTests.test_dot_and_keyword_strict_and_explicit_frames) ... ok\ntest_error_cases (test_parser.ProcessAlgebraParserTests.test_error_cases) ... ok\ntest_git_table_loaders (test_parser.ProcessAlgebraParserTests.test_git_table_loaders) ... ok\ntest_guarded_alt_branches (test_parser.ProcessAlgebraParserTests.test_guarded_alt_branches) ... ok\ntest_lifeline_ordering_and_layout_hints (test_parser.ProcessAlgebraParserTests.test_lifeline_ordering_and_layout_hints) ... ok\ntest_strict_and_weak_sequencing_and_precedence (test_parser.ProcessAlgebraParserTests.test_strict_and_weak_sequencing_and_precedence) ... ok\ntest_terminals_and_identifier_edge_cases (test_parser.ProcessAlgebraParserTests.test_terminals_and_identifier_edge_cases) ... ok\ntest_uml_message_types_and_external_layout (test_parser.ProcessAlgebraParserTests.test_uml_message_types_and_external_layout) ... ok\ntest_unresolved_interaction_warning_and_strict_mode (test_parser.ProcessAlgebraParserTests.test_unresolved_interaction_warning_and_strict_mode) ... ok\ntest_all_test_case_files_compile_and_validate (test_pipeline.EndToEndPipelineTests.test_all_test_case_files_compile_and_validate) ... ok\ntest_cli_all_cases_and_save_ast (test_pipeline.EndToEndPipelineTests.test_cli_all_cases_and_save_ast) ... ok\ntest_cli_raw_expression_with_markdown_git (test_pipeline.EndToEndPipelineTests.test_cli_raw_expression_with_markdown_git) ... ok\ntest_login_case_matches_checked_in_example_semantics (test_pipeline.EndToEndPipelineTests.test_login_case_matches_checked_in_example_semantics) ... ok\ntest_combined_empty_operation_does_not_repeat_output_on_call (test_renderer.RendererUnitTests.test_combined_empty_operation_does_not_repeat_output_on_call) ... ok\ntest_empty_lifelines_and_unresolved_interactions (test_renderer.RendererUnitTests.test_empty_lifelines_and_unresolved_interactions) ... ok\ntest_escaping_and_wrapping (test_renderer.RendererUnitTests.test_escaping_and_wrapping) ... ok\ntest_renderer_cli_writes_puml (test_renderer.RendererUnitTests.test_renderer_cli_writes_puml) ... ok\ntest_renders_all_ast_nodes_and_combined_fragments (test_renderer.RendererUnitTests.test_renders_all_ast_nodes_and_combined_fragments) ... ok\ntest_top_level_unclosed_activations_are_drained (test_renderer.RendererUnitTests.test_top_level_unclosed_activations_are_drained) ... ok\ntest_validation_errors (test_renderer.RendererUnitTests.test_validation_errors) ... ok\ntest_all_internal_refs_resolve (test_schema.SchemaContractTests.test_all_internal_refs_resolve) ... ok\ntest_covers_all_required_grammar_constructs (test_schema.SchemaContractTests.test_covers_all_required_grammar_constructs) ... ok\ntest_embedded_examples_match_contract (test_schema.SchemaContractTests.test_embedded_examples_match_contract) ... ok\ntest_schema_file_and_draft_metadata (test_schema.SchemaContractTests.test_schema_file_and_draft_metadata) ... ok\ntest_assignment_file_exists_and_is_not_empty (test_setup.ProjectSetupTests.test_assignment_file_exists_and_is_not_empty) ... ok\ntest_group_metadata_exists (test_setup.ProjectSetupTests.test_group_metadata_exists) ... ok\n\n----------------------------------------------------------------------\nRan 29 tests in 0.240s\n\nOK\n",
+        "counts": [
+          29,
+          0,
+          0
+        ],
+        "evidence_state": "pass"
+      }
+    ]
+  }
+}

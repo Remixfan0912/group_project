@@ -42,8 +42,10 @@ def assert_matches_schema(case: unittest.TestCase, doc: dict) -> None:
         case.assertTrue(set(defs["GitInteraction"]["required"]).issubset(entry.keys()))
         case.assertTrue(set(entry.keys()).issubset(defs["GitInteraction"]["properties"].keys()))
         case.assertIn(entry["nature"], defs["GitInteraction"]["properties"]["nature"]["enum"])
-        case.assertIn(entry["caller"], lifeline_ids)
-        case.assertIn(entry["callee"], lifeline_ids)
+        if entry["caller"]:
+            case.assertIn(entry["caller"], lifeline_ids)
+        if entry["callee"]:
+            case.assertIn(entry["callee"], lifeline_ids)
         case.assertEqual(entry["label_length"], len(entry["label"]))
 
     # Layout hints
@@ -197,7 +199,7 @@ class ProcessAlgebraParserTests(unittest.TestCase):
         self.assertEqual((children[6]["kind"], children[6]["items"]), ("consider", ["i1", "i2"]))
         self.assertEqual((children[7]["min"], children[7]["max"], children[7]["guard"]), (1, 3, "retry"))
         self.assertEqual((children[8]["min"], children[8]["max"], children[8]["guard"]), (0, "*", "more"))
-        self.assertEqual((children[9]["min"], children[9]["max"], children[9]["guard"]), (2, 2, None))
+        self.assertEqual((children[9]["min"], children[9]["max"], children[9]["guard"]), (None, 2, None))
         self.assertEqual((children[10]["min"], children[10]["max"], children[10]["guard"]), (None, None, "cond"))
 
     def test_guarded_alt_branches(self) -> None:
@@ -210,6 +212,46 @@ class ProcessAlgebraParserTests(unittest.TestCase):
         self.assertEqual(ast["operands"][0]["body"]["id"], "i1")
         self.assertEqual(ast["operands"][1]["guard"], "x <= 0")
         self.assertEqual(ast["operands"][1]["body"]["id"], "i4")
+
+        # Professor's revised BNF: s 'alt' '[' cond, cond ']' s { 'alt' s }*
+        doc2 = parse_process_algebra("i1 alt [valid, invalid] i2 alt i4", SAMPLE_GIT)
+        assert_matches_schema(self, doc2)
+        self.assertEqual(doc2["ast"]["operands"][0]["guard"], "valid")
+        self.assertEqual(doc2["ast"]["operands"][1]["guard"], "invalid")
+        self.assertIsNone(doc2["ast"]["operands"][2]["guard"])
+
+    def test_uml_message_types_and_external_layout(self) -> None:
+        git = {
+            "m_found": {"caller": "", "nature": "call", "callee": "Client", "message_type": "found", "operation": "start"},
+            "m_sync": {"caller": "Client", "nature": "call", "callee": "Server", "message_type": "synchronous", "operation": "login"},
+            "m_async": {"caller": "Server", "nature": "call", "callee": "Logger", "message_type": "asynchronous", "operation": "log"},
+            "m_self": {"caller": "Server", "nature": "call", "callee": "Server", "operation": "validate", "self_side": "right"},
+            "m_create": {"caller": "Server", "nature": "call", "callee": "Worker", "message_type": "create", "operation": "new"},
+            "m_reply": {"caller": "Server", "nature": "return", "callee": "Client", "operation": "ok"},
+            "m_destroy": {"caller": "Server", "nature": "call", "callee": "Worker", "message_type": "destroy", "operation": "stop"},
+            "m_lost": {"caller": "Logger", "nature": "call", "callee": "", "message_type": "lost", "operation": "drop"},
+        }
+        ext = {
+            "lifeline_order": ["Client", "Logger", "Server", "Worker"],
+            "lifeline_x": {"Client": 120, "Logger": 300, "Server": 480, "Worker": 660},
+            "show_diagram_frame": True,
+            "activations": [{"lifeline": "Server", "start": "m_sync", "end": "m_reply", "level": 0}],
+        }
+        doc = parse_process_algebra(
+            "m_found >> m_sync >> m_async >> m_self >> m_create >> m_reply >> m_destroy >> m_lost",
+            git,
+            title="All 8 UML Arrows",
+            external_layout=ext,
+        )
+        assert_matches_schema(self, doc)
+        self.assertEqual([ll["id"] for ll in doc["lifelines"]], ["Client", "Logger", "Server", "Worker"])
+        self.assertEqual(doc["lifelines"][1]["x"], 300)
+        self.assertEqual(doc["interactions"]["m_found"]["message_type"], "found")
+        self.assertEqual(doc["interactions"]["m_lost"]["message_type"], "lost")
+        self.assertEqual(doc["interactions"]["m_self"]["message_type"], "self")
+        self.assertEqual(doc["interactions"]["m_create"]["message_type"], "create")
+        self.assertEqual(doc["interactions"]["m_destroy"]["message_type"], "destroy")
+        self.assertEqual(doc["external_layout"]["show_diagram_frame"], True)
 
     def test_terminals_and_identifier_edge_cases(self) -> None:
         doc = parse_process_algebra("0 alt ◉ alt C alt ©")

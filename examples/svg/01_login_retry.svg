@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 624.4 764.0" width="624.4" height="764.0" font-family='Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, sans-serif'>
+<defs>
+  <marker id="arrow-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#235C78"/></marker>
+  <marker id="arrow-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#235C78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<g id="layer-background">
+  <rect x="0.5" y="0.5" width="623.4" height="763.0" rx="10" ry="10" fill="#F8FAFC" stroke="#DCE6F0" stroke-width="1"/>
+  <text x="312.2" y="34.0" text-anchor="middle" font-size="19" font-weight="700" fill="#172C44">Login and Retry Flow</text>
+</g>
+<g id="layer-lifelines">
+  <line x1="115.0" y1="136.0" x2="115.0" y2="736.0" stroke="#7892AB" stroke-width="1.4" stroke-dasharray="5,5"/>
+  <line x1="329.4" y1="136.0" x2="329.4" y2="736.0" stroke="#7892AB" stroke-width="1.4" stroke-dasharray="5,5"/>
+  <line x1="509.4" y1="136.0" x2="509.4" y2="736.0" stroke="#7892AB" stroke-width="1.4" stroke-dasharray="5,5"/>
+</g>
+<g id="layer-frames">
+  <rect x="46.0" y="212.0" width="532.4" height="290.0" rx="4" ry="4" fill="rgba(255,255,255,0.45)" stroke="#7892AB" stroke-width="1.4"/>
+  <polygon points="46.0,212.0 100.0,212.0 100.0,226.0 92.0,234.0 46.0,234.0" fill="#E5EFF8" stroke="#7892AB" stroke-width="1.2"/>
+  <text x="56.0" y="227.0" font-size="11.5" font-weight="700" fill="#172C44">loop</text>
+  <text x="110.0" y="227.0" font-size="11.5" font-weight="600" fill="#486581">(1, 3) [retry]</text>
+  <rect x="58.0" y="342.0" width="508.4" height="138.0" rx="4" ry="4" fill="rgba(255,255,255,0.45)" stroke="#7892AB" stroke-width="1.4"/>
+  <polygon points="58.0,342.0 112.0,342.0 112.0,356.0 104.0,364.0 58.0,364.0" fill="#E5EFF8" stroke="#7892AB" stroke-width="1.2"/>
+  <text x="68.0" y="357.0" font-size="11.5" font-weight="700" fill="#172C44">opt</text>
+  <text x="122.0" y="357.0" font-size="11.5" font-weight="600" fill="#486581">[valid]</text>
+  <rect x="46.0" y="516.0" width="532.4" height="186.0" rx="4" ry="4" fill="rgba(255,255,255,0.45)" stroke="#7892AB" stroke-width="1.4"/>
+  <polygon points="46.0,516.0 100.0,516.0 100.0,530.0 92.0,538.0 46.0,538.0" fill="#E5EFF8" stroke="#7892AB" stroke-width="1.2"/>
+  <text x="56.0" y="531.0" font-size="11.5" font-weight="700" fill="#172C44">alt</text>
+  <text x="110.0" y="531.0" font-size="11.5" font-weight="600" fill="#486581">[ok]</text>
+  <line x1="46.0" y1="620.0" x2="578.4" y2="620.0" stroke="#7892AB" stroke-width="1.1" stroke-dasharray="6,4"/>
+  <text x="56.0" y="635.0" font-size="11.5" font-weight="600" fill="#486581">[not ok]</text>
+</g>
+<g id="layer-activations">
+  <rect x="503.4" y="272.0" width="12.0" height="52.0" rx="2" ry="2" fill="#CBE8EF" stroke="#3A6582" stroke-width="1.2"/>
+  <rect x="323.4" y="190.0" width="12.0" height="216.0" rx="2" ry="2" fill="#CBE8EF" stroke="#3A6582" stroke-width="1.2"/>
+</g>
+<g id="layer-messages">
+  <line x1="121.0" y1="190.0" x2="322.4" y2="190.0" stroke="#235C78" stroke-width="1.6" marker-end="url(#arrow-solid)"/>
+  <text x="221.7" y="183.0" text-anchor="middle" font-size="12" fill="#172C44">login(user, pwd)</text>
+  <line x1="335.4" y1="272.0" x2="502.4" y2="272.0" stroke="#235C78" stroke-width="1.6" marker-end="url(#arrow-solid)"/>
+  <text x="418.9" y="265.0" text-anchor="middle" font-size="12" fill="#172C44">verify(user)</text>
+  <line x1="503.4" y1="320.0" x2="336.4" y2="320.0" stroke="#235C78" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+  <text x="419.9" y="313.0" text-anchor="middle" font-size="12" fill="#172C44">ok</text>
+  <line x1="323.4" y1="402.0" x2="122.0" y2="402.0" stroke="#235C78" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+  <text x="222.7" y="395.0" text-anchor="middle" font-size="12" fill="#172C44">[ok] issueToken(): token</text>
+</g>
+<g id="layer-notes">
+  <polygon points="252.1,424.0 396.6,424.0 406.6,434.0 406.6,456.0 252.1,456.0" fill="#FFF6E3" stroke="#AD8756" stroke-width="1.2"/>
+  <polyline points="396.6,424.0 396.6,434.0 406.6,434.0" fill="none" stroke="#AD8756" stroke-width="1.1"/>
+  <text x="329.4" y="443.0" text-anchor="middle" font-size="11.5" fill="#172C44">Action: logSuccess()</text>
+  <rect x="60.0" y="550.0" width="504.4" height="50.0" rx="4" ry="4" fill="#F1F7FC" stroke="#7892AB" stroke-width="1.4"/>
+  <polygon points="60.0,550.0 106.0,550.0 106.0,564.0 98.0,571.0 60.0,571.0" fill="#E5EFF8" stroke="#7892AB" stroke-width="1.2"/>
+  <text x="70.0" y="564.5" font-size="11" font-weight="700" fill="#172C44">ref</text>
+  <text x="312.2" y="591.0" text-anchor="middle" font-size="12.5" font-weight="600" fill="#172C44">SessionStart</text>
+  <polygon points="244.0,646.0 370.4,646.0 380.4,656.0 380.4,678.0 244.0,678.0" fill="#FFF6E3" stroke="#AD8756" stroke-width="1.2"/>
+  <polyline points="370.4,646.0 370.4,656.0 380.4,656.0" fill="none" stroke="#AD8756" stroke-width="1.1"/>
+  <text x="312.2" y="665.0" text-anchor="middle" font-size="11.5" fill="#172C44">raise[AuthFailed]</text>
+</g>
+<g id="layer-headers">
+  <circle cx="115.0" cy="82.0" r="7.5" fill="#E8F3FA" stroke="#3A6582" stroke-width="1.8"/>
+  <line x1="115.0" y1="89.5" x2="115.0" y2="105.0" stroke="#3A6582" stroke-width="1.8"/>
+  <line x1="103.0" y1="95.0" x2="127.0" y2="95.0" stroke="#3A6582" stroke-width="1.8"/>
+  <line x1="115.0" y1="105.0" x2="106.0" y2="116.0" stroke="#3A6582" stroke-width="1.8"/>
+  <line x1="115.0" y1="105.0" x2="124.0" y2="116.0" stroke="#3A6582" stroke-width="1.8"/>
+  <text x="115.0" y="128.0" text-anchor="middle" font-size="13" font-weight="600" fill="#172C44">Client</text>
+  <rect x="270.4" y="72.0" width="118.0" height="64.0" rx="7" ry="7" fill="#E8F3FA" stroke="#3A6582" stroke-width="1.6"/>
+  <text x="329.4" y="108.5" text-anchor="middle" font-size="13" font-weight="600" fill="#172C44">AuthService</text>
+  <path d="M 450.4 82.0 A 59.0 8.0 0 0 1 568.4 82.0 L 568.4 126.0 A 59.0 8.0 0 0 1 450.4 126.0 Z" fill="#E8F3FA" stroke="#3A6582" stroke-width="1.6"/>
+  <ellipse cx="509.4" cy="82.0" rx="59.0" ry="8.0" fill="#E8F3FA" stroke="#3A6582" stroke-width="1.6"/>
+  <text x="509.4" y="112.0" text-anchor="middle" font-size="13" font-weight="600" fill="#172C44">UserDB</text>
+</g>
+</svg>

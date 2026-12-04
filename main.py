@@ -15,6 +15,7 @@ from typing import Any, Mapping, Sequence
 
 import parser as pa_parser
 import renderer as puml_renderer
+import svg_renderer
 
 
 def run_pipeline(
@@ -37,6 +38,26 @@ def run_pipeline(
     return document, plantuml
 
 
+def run_svg_pipeline(
+    expression: str,
+    git_table: Any = None,
+    *,
+    title: str | None = None,
+    lifeline_roles: Mapping[str, str] | None = None,
+    strict_git: bool = False,
+) -> tuple[dict[str, Any], str]:
+    """Run Module 1 (parser) -> zero-dependency SVG renderer and return ``(ast_doc, svg)``."""
+    document = pa_parser.parse_process_algebra(
+        expression,
+        git_table,
+        title=title,
+        lifeline_roles=lifeline_roles,
+        strict_git=strict_git,
+    )
+    svg_source = svg_renderer.render_svg(document)
+    return document, svg_source
+
+
 def load_case_spec(case_path: Path) -> dict[str, Any]:
     """Load a JSON test case specification file."""
     data = json.loads(case_path.read_text(encoding="utf-8-sig"))
@@ -47,16 +68,24 @@ def load_case_spec(case_path: Path) -> dict[str, Any]:
 
 def _write_outputs(
     document: dict[str, Any],
-    plantuml: str,
-    puml_path: Path,
+    plantuml: str | None,
+    puml_path: Path | None,
     *,
     ast_path: Path | None = None,
+    svg_source: str | None = None,
+    svg_path: Path | None = None,
     plantuml_jar: Path | None = None,
 ) -> list[Path]:
     written: list[Path] = []
-    puml_path.parent.mkdir(parents=True, exist_ok=True)
-    puml_path.write_text(plantuml, encoding="utf-8")
-    written.append(puml_path)
+    if puml_path is not None and plantuml is not None:
+        puml_path.parent.mkdir(parents=True, exist_ok=True)
+        puml_path.write_text(plantuml, encoding="utf-8")
+        written.append(puml_path)
+
+    if svg_path is not None and svg_source is not None:
+        svg_path.parent.mkdir(parents=True, exist_ok=True)
+        svg_path.write_text(svg_source, encoding="utf-8")
+        written.append(svg_path)
 
     if ast_path is not None:
         ast_path.parent.mkdir(parents=True, exist_ok=True)
@@ -66,7 +95,7 @@ def _write_outputs(
         )
         written.append(ast_path)
 
-    if plantuml_jar is not None:
+    if plantuml_jar is not None and plantuml is not None and puml_path is not None:
         for fmt in ("svg", "png"):
             img_bytes = puml_renderer._export(plantuml, plantuml_jar, fmt)
             img_path = puml_path.with_suffix(f".{fmt}")
@@ -83,6 +112,7 @@ def run_case_file(
     save_ast: bool = False,
     plantuml_jar: Path | None = None,
     strict_git: bool = False,
+    output_format: str = "plantuml",
 ) -> dict[str, Any]:
     """Compile a single JSON case file and optionally write outputs into ``output_dir``."""
     spec = load_case_spec(case_path)
@@ -93,15 +123,31 @@ def run_case_file(
         lifeline_roles=spec.get("lifeline_roles"),
         strict_git=strict_git,
     )
+    svg_source = (
+        svg_renderer.render_svg(document)
+        if output_format in {"svg", "both"}
+        else None
+    )
     written: list[Path] = []
     if output_dir is not None:
-        puml_path = output_dir / f"{case_path.stem}.puml"
+        puml_path = (
+            (output_dir / f"{case_path.stem}.puml")
+            if output_format in {"plantuml", "both"}
+            else None
+        )
+        svg_path = (
+            (output_dir / f"{case_path.stem}.svg")
+            if output_format in {"svg", "both"}
+            else None
+        )
         ast_path = (output_dir / f"{case_path.stem}.ast.json") if save_ast else None
         written = _write_outputs(
             document,
             plantuml,
             puml_path,
             ast_path=ast_path,
+            svg_source=svg_source,
+            svg_path=svg_path,
             plantuml_jar=plantuml_jar,
         )
     return {
@@ -112,6 +158,7 @@ def run_case_file(
         "warnings": len(document["metadata"]["warnings"]),
         "document": document,
         "plantuml": plantuml,
+        "svg": svg_source,
         "written": written,
     }
 
@@ -140,11 +187,23 @@ def _build_cli() -> argparse.ArgumentParser:
     )
     cli.add_argument("--title", default=None, help="Optional diagram title for --expr/--expr-file")
     cli.add_argument(
+        "--format",
+        choices=("plantuml", "svg", "both"),
+        default="plantuml",
+        help="Output diagram format: plantuml (default), zero-dependency svg, or both",
+    )
+    cli.add_argument(
         "-o",
         "--output",
         type=Path,
         default=None,
-        help="Output .puml file (for --expr/--expr-file) or output directory (for --case/--all-cases)",
+        help="Output .puml/.svg file (for --expr/--expr-file) or output directory (for --case/--all-cases)",
+    )
+    cli.add_argument(
+        "--svg-out",
+        type=Path,
+        default=None,
+        help="Optional path to also save zero-dependency SVG output (for --expr/--expr-file)",
     )
     cli.add_argument(
         "--ast-out",
@@ -155,7 +214,7 @@ def _build_cli() -> argparse.ArgumentParser:
     cli.add_argument(
         "--save-ast",
         action="store_true",
-        help="Also write <case>.ast.json alongside .puml outputs for --case/--all-cases",
+        help="Also write <case>.ast.json alongside diagram outputs for --case/--all-cases",
     )
     cli.add_argument(
         "--plantuml-jar",
@@ -183,9 +242,13 @@ def main(argv: Sequence[str] | None = None) -> int:
                 save_ast=args.save_ast,
                 plantuml_jar=args.plantuml_jar,
                 strict_git=args.strict_git,
+                output_format=args.format,
             )
             if args.output is None:
-                print(result["plantuml"], end="")
+                if args.format == "svg":
+                    print(result["svg"], end="")
+                else:
+                    print(result["plantuml"], end="")
             else:
                 print(
                     f"Compiled {result['case']} -> "
@@ -205,6 +268,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     save_ast=args.save_ast,
                     plantuml_jar=args.plantuml_jar,
                     strict_git=args.strict_git,
+                    output_format=args.format,
                 )
                 status = (
                     f"-> {', '.join(p.name for p in result['written'])}"
@@ -228,16 +292,36 @@ def main(argv: Sequence[str] | None = None) -> int:
             title=args.title,
             strict_git=args.strict_git,
         )
+        need_svg = args.format in {"svg", "both"} or args.svg_out is not None
+        svg_source = svg_renderer.render_svg(document) if need_svg else None
+
         if args.output is not None:
-            if args.output.suffix.lower() != ".puml":
-                cli.error("--output must end with .puml when using --expr/--expr-file")
-            _write_outputs(
-                document,
-                plantuml,
-                args.output,
-                ast_path=args.ast_out,
-                plantuml_jar=args.plantuml_jar,
-            )
+            if args.format == "svg":
+                if args.output.suffix.lower() != ".svg":
+                    cli.error("--output must end with .svg when using --format svg")
+                _write_outputs(
+                    document,
+                    None,
+                    None,
+                    ast_path=args.ast_out,
+                    svg_source=svg_source,
+                    svg_path=args.output,
+                )
+            else:
+                if args.output.suffix.lower() != ".puml":
+                    cli.error("--output must end with .puml when using --expr/--expr-file")
+                svg_path = args.svg_out or (
+                    args.output.with_suffix(".svg") if args.format == "both" else None
+                )
+                _write_outputs(
+                    document,
+                    plantuml,
+                    args.output,
+                    ast_path=args.ast_out,
+                    svg_source=svg_source,
+                    svg_path=svg_path,
+                    plantuml_jar=args.plantuml_jar,
+                )
         else:
             if args.ast_out is not None:
                 args.ast_out.parent.mkdir(parents=True, exist_ok=True)
@@ -245,7 +329,13 @@ def main(argv: Sequence[str] | None = None) -> int:
                     json.dumps(document, ensure_ascii=False, indent=2) + "\n",
                     encoding="utf-8",
                 )
-            print(plantuml, end="")
+            if args.svg_out is not None and svg_source is not None:
+                args.svg_out.parent.mkdir(parents=True, exist_ok=True)
+                args.svg_out.write_text(svg_source, encoding="utf-8")
+            if args.format == "svg" and svg_source is not None:
+                print(svg_source, end="")
+            else:
+                print(plantuml, end="")
         return 0
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(f"main: {error}", file=sys.stderr)

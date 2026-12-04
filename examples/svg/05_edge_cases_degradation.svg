@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 431.5 778.0" width="431.5" height="778.0" font-family='Inter, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;Noto Sans TC&quot;, &quot;Microsoft JhengHei&quot;, sans-serif'>
+<defs>
+  <marker id="arrow-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#235C78"/></marker>
+  <marker id="arrow-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#235C78" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<g id="layer-background">
+  <rect x="0.5" y="0.5" width="430.5" height="777.0" rx="10" ry="10" fill="#F8FAFC" stroke="#DCE6F0" stroke-width="1"/>
+  <text x="215.8" y="34.0" text-anchor="middle" font-size="19" font-weight="700" fill="#172C44">Edge Cases &amp; Graceful Degradation</text>
+</g>
+<g id="layer-lifelines">
+  <line x1="153.9" y1="114.0" x2="153.9" y2="750.0" stroke="#7892AB" stroke-width="1.4" stroke-dasharray="5,5"/>
+</g>
+<g id="layer-frames">
+  <rect x="84.9" y="266.0" width="160.0" height="222.0" rx="4" ry="4" fill="rgba(255,255,255,0.45)" stroke="#7892AB" stroke-width="1.4"/>
+  <polygon points="84.9,266.0 138.9,266.0 138.9,280.0 130.9,288.0 84.9,288.0" fill="#E5EFF8" stroke="#7892AB" stroke-width="1.2"/>
+  <text x="94.9" y="281.0" font-size="11.5" font-weight="700" fill="#172C44">loop</text>
+  <text x="148.9" y="281.0" font-size="11.5" font-weight="600" fill="#486581">(0, *)</text>
+  <rect x="96.9" y="300.0" width="160.0" height="166.0" rx="4" ry="4" fill="rgba(255,255,255,0.45)" stroke="#7892AB" stroke-width="1.4"/>
+  <polygon points="96.9,300.0 150.9,300.0 150.9,314.0 142.9,322.0 96.9,322.0" fill="#E5EFF8" stroke="#7892AB" stroke-width="1.2"/>
+  <text x="106.9" y="315.0" font-size="11.5" font-weight="700" fill="#172C44">opt</text>
+  <rect x="84.9" y="502.0" width="160.0" height="90.0" rx="4" ry="4" fill="rgba(255,255,255,0.45)" stroke="#7892AB" stroke-width="1.4"/>
+  <polygon points="84.9,502.0 138.9,502.0 138.9,516.0 130.9,524.0 84.9,524.0" fill="#E5EFF8" stroke="#7892AB" stroke-width="1.2"/>
+  <text x="94.9" y="517.0" font-size="11.5" font-weight="700" fill="#172C44">loop</text>
+</g>
+<g id="layer-activations">
+  <rect x="147.9" y="166.0" width="12.0" height="66.0" rx="2" ry="2" fill="#CBE8EF" stroke="#3A6582" stroke-width="1.2"/>
+  <rect x="147.9" y="358.0" width="12.0" height="66.0" rx="2" ry="2" fill="#CBE8EF" stroke="#3A6582" stroke-width="1.2"/>
+  <rect x="147.9" y="630.0" width="12.0" height="66.0" rx="2" ry="2" fill="#CBE8EF" stroke="#3A6582" stroke-width="1.2"/>
+</g>
+<g id="layer-messages">
+  <path d="M 159.9 166.0 L 197.9 166.0 L 197.9 188.0 L 159.9 188.0" fill="none" stroke="#235C78" stroke-width="1.6" marker-end="url(#arrow-solid)"/>
+  <text x="167.9" y="160.0" text-anchor="start" font-size="12" fill="#172C44">selfInit()</text>
+  <path d="M 159.9 228.0 L 197.9 228.0 L 197.9 250.0 L 159.9 250.0" fill="none" stroke="#235C78" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+  <text x="167.9" y="222.0" text-anchor="start" font-size="12" fill="#172C44">initDone(): ready</text>
+  <path d="M 159.9 358.0 L 197.9 358.0 L 197.9 380.0 L 159.9 380.0" fill="none" stroke="#235C78" stroke-width="1.6" marker-end="url(#arrow-solid)"/>
+  <text x="167.9" y="352.0" text-anchor="start" font-size="12" fill="#172C44">call</text>
+  <path d="M 159.9 420.0 L 197.9 420.0 L 197.9 442.0 L 159.9 442.0" fill="none" stroke="#235C78" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+  <text x="167.9" y="414.0" text-anchor="start" font-size="12" fill="#172C44">tick_ok</text>
+  <path d="M 159.9 630.0 L 197.9 630.0 L 197.9 652.0 L 159.9 652.0" fill="none" stroke="#235C78" stroke-width="1.6" marker-end="url(#arrow-solid)"/>
+  <text x="167.9" y="624.0" text-anchor="start" font-size="12" fill="#172C44">shutdown()</text>
+  <path d="M 159.9 692.0 L 197.9 692.0 L 197.9 714.0 L 159.9 714.0" fill="none" stroke="#235C78" stroke-width="1.6" stroke-dasharray="6,4" marker-end="url(#arrow-open)"/>
+  <text x="167.9" y="686.0" text-anchor="start" font-size="12" fill="#172C44">return</text>
+</g>
+<g id="layer-notes">
+  <polygon points="25.7,536.0 272.1,536.0 282.1,546.0 282.1,568.0 25.7,568.0" fill="#FFF6E3" stroke="#AD8756" stroke-width="1.2"/>
+  <polyline points="272.1,536.0 272.1,546.0 282.1,546.0" fill="none" stroke="#AD8756" stroke-width="1.1"/>
+  <text x="153.9" y="555.0" text-anchor="middle" font-size="11.5" fill="#172C44">Unresolved interaction: missing_step</text>
+</g>
+<g id="layer-headers">
+  <rect x="94.9" y="72.0" width="118.0" height="42.0" rx="7" ry="7" fill="#E8F3FA" stroke="#3A6582" stroke-width="1.6"/>
+  <text x="153.9" y="89.0" text-anchor="middle" font-size="10.5" fill="#486581">«control»</text>
+  <text x="153.9" y="105.0" text-anchor="middle" font-size="13" font-weight="600" fill="#172C44">Worker</text>
+</g>
+</svg>

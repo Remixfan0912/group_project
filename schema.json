@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://g01.pretty-sequence-diagrams/schema/v1.0/ast.schema.json",
+  "$id": "https://group-b.pretty-sequence-diagrams/schema/v1.0/ast.schema.json",
   "title": "Pretty Sequence Diagrams Intermediate AST & Lifelines Schema",
   "description": "Interface contract between Module 1 (Parser / AST Builder, parser.py) and Module 2 (Layout & Pretty Renderer, renderer.py) for SBC Revised Process Algebra + 8-Field Guarded Interaction Table (GIT).",
   "type": "object",

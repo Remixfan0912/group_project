@@ -1,4 +1,4 @@
-# Pretty Sequence Diagrams Generator (Group G01)
+# Pretty Sequence Diagrams Generator (Group B)
 
 一個零外部 Python 依賴的自動化編譯與視覺化管線（Pipeline），將基於 **Structure-Behavior Coalescence (SBC)** 理論的 **修訂版行程代數（Revised Process Algebra）** 與 **8 欄位受保護交互表（Guarded Interaction Table, GIT）**，編譯為標準化中間 AST JSON（`schema.json` v1.0），並渲染為美觀、防重疊且符合 UML/SysML 標準的 **Sequence Diagrams（循序圖）**。
 

@@ -1,0 +1,242 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "source_expression": "i1 >> i2 >> (opt[risk_score < 80 && tier != \"blocked\"]: (i3 >> i4)) >> i5",
+    "warnings": [],
+    "title": "Long Labels Anti-Overlap & Special Character Escaping"
+  },
+  "lifelines": [
+    {
+      "id": "WebClient",
+      "name": "WebClient",
+      "order": 0,
+      "role": "actor"
+    },
+    {
+      "id": "APIGateway",
+      "name": "APIGateway",
+      "order": 1,
+      "role": "boundary"
+    },
+    {
+      "id": "OrderService",
+      "name": "OrderService",
+      "order": 2,
+      "role": "control"
+    },
+    {
+      "id": "RiskEngine",
+      "name": "RiskEngine",
+      "order": 3,
+      "role": "entity"
+    },
+    {
+      "id": "PaymentProvider",
+      "name": "PaymentProvider",
+      "order": 4,
+      "role": "participant"
+    }
+  ],
+  "interactions": {
+    "i1": {
+      "id": "i1",
+      "guard": "session_valid && quota < 100%",
+      "caller": "WebClient",
+      "nature": "call",
+      "callee": "APIGateway",
+      "operation": "create_international_settlement_order",
+      "inputs": [
+        "merchant_id",
+        "currency_code",
+        "amount_cents",
+        "idempotency_key"
+      ],
+      "outputs": [],
+      "actions": "",
+      "label": "[session_valid && quota < 100%] create_international_settlement_order(merchant_id, currency_code, amount_cents, idempotency_key)",
+      "label_length": 128
+    },
+    "i2": {
+      "id": "i2",
+      "guard": "",
+      "caller": "APIGateway",
+      "nature": "call",
+      "callee": "OrderService",
+      "operation": "validate_and_enrich_payload",
+      "inputs": [
+        "payload<OrderDTO>",
+        "headers[0]"
+      ],
+      "outputs": [],
+      "actions": "",
+      "label": "validate_and_enrich_payload(payload<OrderDTO>, headers[0])",
+      "label_length": 58
+    },
+    "i3": {
+      "id": "i3",
+      "guard": "",
+      "caller": "OrderService",
+      "nature": "combined",
+      "callee": "RiskEngine",
+      "operation": "evaluate_fraud_rules",
+      "inputs": [
+        "customer_tier",
+        "ip_address",
+        "velocity_1h"
+      ],
+      "outputs": [
+        "risk_score",
+        "decision_flag"
+      ],
+      "actions": "audit_log(\"risk_checked\")",
+      "label": "evaluate_fraud_rules(customer_tier, ip_address, velocity_1h): risk_score, decision_flag",
+      "label_length": 87
+    },
+    "i4": {
+      "id": "i4",
+      "guard": "decision_flag == \"ALLOW\"",
+      "caller": "OrderService",
+      "nature": "combined",
+      "callee": "PaymentProvider",
+      "operation": "capture_settlement_funds",
+      "inputs": [
+        "tx_id",
+        "amount_cents",
+        "fee_rate * 100%"
+      ],
+      "outputs": [
+        "settlement_ref"
+      ],
+      "actions": "",
+      "label": "[decision_flag == \"ALLOW\"] capture_settlement_funds(tx_id, amount_cents, fee_rate * 100%): settlement_ref",
+      "label_length": 105
+    },
+    "i5": {
+      "id": "i5",
+      "guard": "",
+      "caller": "APIGateway",
+      "nature": "return",
+      "callee": "WebClient",
+      "operation": "respond_order_created",
+      "inputs": [],
+      "outputs": [
+        "order_id",
+        "settlement_ref"
+      ],
+      "actions": "",
+      "label": "respond_order_created(): order_id, settlement_ref",
+      "label_length": 49
+    }
+  },
+  "ast": {
+    "type": "sequence",
+    "mode": "strict",
+    "operator": ">>",
+    "explicit_frame": false,
+    "children": [
+      {
+        "type": "interaction",
+        "id": "i1",
+        "resolved": true,
+        "span": {
+          "start": 0,
+          "end": 2
+        }
+      },
+      {
+        "type": "interaction",
+        "id": "i2",
+        "resolved": true,
+        "span": {
+          "start": 6,
+          "end": 8
+        }
+      },
+      {
+        "type": "combined_fragment",
+        "kind": "opt",
+        "operands": [
+          {
+            "guard": null,
+            "body": {
+              "type": "sequence",
+              "mode": "strict",
+              "operator": ">>",
+              "explicit_frame": false,
+              "children": [
+                {
+                  "type": "interaction",
+                  "id": "i3",
+                  "resolved": true,
+                  "span": {
+                    "start": 57,
+                    "end": 59
+                  }
+                },
+                {
+                  "type": "interaction",
+                  "id": "i4",
+                  "resolved": true,
+                  "span": {
+                    "start": 63,
+                    "end": 65
+                  }
+                }
+              ],
+              "span": {
+                "start": 56,
+                "end": 66
+              }
+            }
+          }
+        ],
+        "span": {
+          "start": 12,
+          "end": 67
+        },
+        "guard": "risk_score < 80 && tier != \"blocked\""
+      },
+      {
+        "type": "interaction",
+        "id": "i5",
+        "resolved": true,
+        "span": {
+          "start": 71,
+          "end": 73
+        }
+      }
+    ],
+    "span": {
+      "start": 0,
+      "end": 73
+    }
+  },
+  "layout_hints": {
+    "max_label_length": 128,
+    "pair_spacings": [
+      {
+        "from": "WebClient",
+        "to": "APIGateway",
+        "max_label_length": 128
+      },
+      {
+        "from": "APIGateway",
+        "to": "OrderService",
+        "max_label_length": 58
+      },
+      {
+        "from": "OrderService",
+        "to": "RiskEngine",
+        "max_label_length": 87
+      },
+      {
+        "from": "OrderService",
+        "to": "PaymentProvider",
+        "max_label_length": 105
+      }
+    ],
+    "has_weak_sequencing": false,
+    "has_strict_sequencing": true,
+    "max_fragment_depth": 1
+  }
+}

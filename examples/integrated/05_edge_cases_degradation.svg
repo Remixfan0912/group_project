@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 770" width="460" height="770" font-family="Arial, Helvetica, sans-serif">
+<g id="layer-background">
+  <rect x="0" y="0" width="460" height="770" fill="white"/>
+  <rect x="10.0" y="10.0" width="440.0" height="744.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M10.0 10.0 H298.4 V23.0 L288.4 34.0 H10.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="19.0" y="27.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">sd Edge Cases &amp; Graceful Degradation</text>
+</g>
+<g id="layer-lifelines">
+  <rect x="108.4" y="48.0" width="114.0" height="40.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="165.4" y="62.0" text-anchor="middle" font-size="10.5" fill="#444">«control»</text>
+  <text x="165.4" y="78.0" text-anchor="middle" font-size="13" fill="black" font-weight="bold">Worker</text>
+  <path d="M165.4 88.0 L165.4 738.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+</g>
+<g id="layer-activations">
+  <rect x="160.4" y="140.0" width="10.0" height="68.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <rect x="160.4" y="336.0" width="10.0" height="68.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <rect x="160.4" y="616.0" width="10.0" height="68.0" fill="white" stroke="black" stroke-width="1.2"/>
+</g>
+<g id="layer-frames">
+  <rect x="22.0" y="242.0" width="416.0" height="230.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M22.0 242.0 H78.0 V255.0 L68.0 266.0 H22.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="31.0" y="259.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">loop</text>
+  <rect x="84.0" y="246.0" width="41.5" height="17" fill="white"/>
+  <text x="86.0" y="259.0" text-anchor="start" font-size="12.5" fill="black">(0, *)</text>
+  <rect x="34.0" y="276.0" width="392.0" height="172.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M34.0 276.0 H86.0 V289.0 L76.0 300.0 H34.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="43.0" y="293.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">opt</text>
+  <rect x="22.0" y="486.0" width="416.0" height="90.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M22.0 486.0 H78.0 V499.0 L68.0 510.0 H22.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="31.0" y="503.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">loop</text>
+</g>
+<g id="layer-refs">
+</g>
+<g id="layer-gates">
+</g>
+<g id="layer-messages">
+  <path d="M170.4 140.0 H214.4 V166.0 H170.4" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M181.4 161.0 L170.4 166.0 L181.4 171.0 Z" fill="black" stroke="black" stroke-width="1.2"/>
+  <text x="176.4" y="133.0" text-anchor="start" font-size="13" fill="black">selfInit()</text>
+  <path d="M170.4 204.0 H214.4 V230.0 H170.4" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M181.4 225.0 L170.4 230.0 L181.4 235.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="176.4" y="197.0" text-anchor="start" font-size="13" fill="black">initDone(): ready</text>
+  <path d="M170.4 336.0 H214.4 V362.0 H170.4" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M181.4 357.0 L170.4 362.0 L181.4 367.0 Z" fill="black" stroke="black" stroke-width="1.2"/>
+  <text x="176.4" y="329.0" text-anchor="start" font-size="13" fill="black">call</text>
+  <path d="M170.4 400.0 H214.4 V426.0 H170.4" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M181.4 421.0 L170.4 426.0 L181.4 431.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="176.4" y="393.0" text-anchor="start" font-size="13" fill="black">tick_ok</text>
+  <path d="M170.4 616.0 H214.4 V642.0 H170.4" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M181.4 637.0 L170.4 642.0 L181.4 647.0 Z" fill="black" stroke="black" stroke-width="1.2"/>
+  <text x="176.4" y="609.0" text-anchor="start" font-size="13" fill="black">shutdown()</text>
+  <path d="M170.4 680.0 H214.4 V706.0 H170.4" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M181.4 701.0 L170.4 706.0 L181.4 711.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="176.4" y="673.0" text-anchor="start" font-size="13" fill="black">return</text>
+</g>
+<g id="layer-notes">
+  <path d="M97.8 520.0 H352.2 L362.2 530.0 V552.0 H97.8 Z" fill="#FFFDF6" stroke="black" stroke-width="1.2"/>
+  <path d="M352.2 520.0 V530.0 H362.2" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="230.0" y="539.0" text-anchor="middle" font-size="12" fill="black">Unresolved interaction: missing_step</text>
+</g>
+</svg>

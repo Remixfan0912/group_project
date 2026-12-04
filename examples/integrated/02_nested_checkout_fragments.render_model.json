@@ -1,0 +1,681 @@
+{
+  "render_model_version": "1.0",
+  "source_schema_version": "1.0",
+  "title": "Nested E-Commerce Checkout (All Combined Fragments & Strict/Seq)",
+  "canvas": {
+    "width": 1495.29,
+    "height": 1678.0,
+    "header_top_y": 48.0,
+    "header_box_height": 40.0,
+    "lifeline_start_y": 88.0,
+    "lifeline_end_y": 1646.0
+  },
+  "sd_frame": {
+    "id": "sd",
+    "x": 10.0,
+    "y": 10.0,
+    "width": 1475.29,
+    "height": 1652.0,
+    "label": "sd Nested E-Commerce Checkout (All Combined Fragments & Strict/Seq)"
+  },
+  "lifelines": [
+    {
+      "id": "Shopper",
+      "name": "Shopper",
+      "role": "actor",
+      "order": 0,
+      "center_x": 165.0,
+      "box_width": 114.0,
+      "box_left_x": 108.0
+    },
+    {
+      "id": "CheckoutAPI",
+      "name": "CheckoutAPI",
+      "role": "boundary",
+      "order": 1,
+      "center_x": 491.87,
+      "box_width": 114.0,
+      "box_left_x": 434.87
+    },
+    {
+      "id": "LedgerDB",
+      "name": "LedgerDB",
+      "role": "database",
+      "order": 2,
+      "center_x": 802.29,
+      "box_width": 114.0,
+      "box_left_x": 745.29
+    },
+    {
+      "id": "Inventory",
+      "name": "Inventory",
+      "role": "control",
+      "order": 3,
+      "center_x": 978.29,
+      "box_width": 114.0,
+      "box_left_x": 921.29
+    },
+    {
+      "id": "PaymentGW",
+      "name": "PaymentGW",
+      "role": "entity",
+      "order": 4,
+      "center_x": 1154.29,
+      "box_width": 114.0,
+      "box_left_x": 1097.29
+    },
+    {
+      "id": "Notifier",
+      "name": "Notifier",
+      "role": "participant",
+      "order": 5,
+      "center_x": 1330.29,
+      "box_width": 114.0,
+      "box_left_x": 1273.29
+    }
+  ],
+  "messages": [
+    {
+      "occurrence_id": "occ_1",
+      "interaction_id": "i1",
+      "order": 1,
+      "from": "Shopper",
+      "to": "CheckoutAPI",
+      "type": "sync",
+      "label": "submitOrder(cartId, total)",
+      "label_lines": [
+        "submitOrder(cartId, total)"
+      ],
+      "guard": "",
+      "operation": "submitOrder",
+      "inputs": [
+        "cartId",
+        "total"
+      ],
+      "outputs": [],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 174.0
+    },
+    {
+      "occurrence_id": "occ_2",
+      "interaction_id": "i2",
+      "order": 2,
+      "from": "CheckoutAPI",
+      "to": "Inventory",
+      "type": "sync",
+      "label": "reserveStock(cartId)",
+      "label_lines": [
+        "reserveStock(cartId)"
+      ],
+      "guard": "",
+      "operation": "reserveStock",
+      "inputs": [
+        "cartId"
+      ],
+      "outputs": [],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 310.0
+    },
+    {
+      "occurrence_id": "occ_3",
+      "interaction_id": "i2",
+      "order": 3,
+      "from": "Inventory",
+      "to": "CheckoutAPI",
+      "type": "reply",
+      "label": "reserved",
+      "label_lines": [
+        "reserved"
+      ],
+      "guard": "",
+      "operation": "reserveStock",
+      "inputs": [],
+      "outputs": [
+        "reserved"
+      ],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 360.0
+    },
+    {
+      "occurrence_id": "occ_4",
+      "interaction_id": "i3",
+      "order": 4,
+      "from": "CheckoutAPI",
+      "to": "PaymentGW",
+      "type": "sync",
+      "label": "preAuth(total)",
+      "label_lines": [
+        "preAuth(total)"
+      ],
+      "guard": "",
+      "operation": "preAuth",
+      "inputs": [
+        "total"
+      ],
+      "outputs": [],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 430.0
+    },
+    {
+      "occurrence_id": "occ_5",
+      "interaction_id": "i3",
+      "order": 5,
+      "from": "PaymentGW",
+      "to": "CheckoutAPI",
+      "type": "reply",
+      "label": "authCode",
+      "label_lines": [
+        "authCode"
+      ],
+      "guard": "",
+      "operation": "preAuth",
+      "inputs": [],
+      "outputs": [
+        "authCode"
+      ],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 480.0
+    },
+    {
+      "occurrence_id": "occ_6",
+      "interaction_id": "i4",
+      "order": 6,
+      "from": "CheckoutAPI",
+      "to": "Shopper",
+      "type": "reply",
+      "label": "[!reserved] rejectOrder(): OUT_OF_STOCK",
+      "label_lines": [
+        "[!reserved] rejectOrder(): OUT_OF_STOCK"
+      ],
+      "guard": "!reserved",
+      "operation": "rejectOrder",
+      "inputs": [],
+      "outputs": [
+        "OUT_OF_STOCK"
+      ],
+      "actions": "releaseHold()",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 588.0
+    },
+    {
+      "occurrence_id": "occ_7",
+      "interaction_id": "i5",
+      "order": 7,
+      "from": "CheckoutAPI",
+      "to": "LedgerDB",
+      "type": "sync",
+      "label": "debitAccount(authCode, total)",
+      "label_lines": [
+        "debitAccount(authCode, total)"
+      ],
+      "guard": "",
+      "operation": "debitAccount",
+      "inputs": [
+        "authCode",
+        "total"
+      ],
+      "outputs": [],
+      "actions": "lockRow()",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 822.0
+    },
+    {
+      "occurrence_id": "occ_8",
+      "interaction_id": "i5",
+      "order": 8,
+      "from": "CheckoutAPI",
+      "to": "LedgerDB",
+      "type": "sync",
+      "label": "debitAccount(authCode, total)",
+      "label_lines": [
+        "debitAccount(authCode, total)"
+      ],
+      "guard": "",
+      "operation": "debitAccount",
+      "inputs": [
+        "authCode",
+        "total"
+      ],
+      "outputs": [],
+      "actions": "lockRow()",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 952.0
+    },
+    {
+      "occurrence_id": "occ_9",
+      "interaction_id": "i6",
+      "order": 9,
+      "from": "LedgerDB",
+      "to": "CheckoutAPI",
+      "type": "reply",
+      "label": "[committed] confirmDebit(): receiptId",
+      "label_lines": [
+        "[committed] confirmDebit(): receiptId"
+      ],
+      "guard": "committed",
+      "operation": "confirmDebit",
+      "inputs": [],
+      "outputs": [
+        "receiptId"
+      ],
+      "actions": "unlockRow()",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 1072.0
+    },
+    {
+      "occurrence_id": "occ_10",
+      "interaction_id": "i7",
+      "order": 10,
+      "from": "CheckoutAPI",
+      "to": "Notifier",
+      "type": "sync",
+      "label": "sendHeartbeat()",
+      "label_lines": [
+        "sendHeartbeat()"
+      ],
+      "guard": "",
+      "operation": "sendHeartbeat",
+      "inputs": [],
+      "outputs": [],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 1366.0
+    },
+    {
+      "occurrence_id": "occ_11",
+      "interaction_id": "i7",
+      "order": 11,
+      "from": "Notifier",
+      "to": "CheckoutAPI",
+      "type": "reply",
+      "label": "pong",
+      "label_lines": [
+        "pong"
+      ],
+      "guard": "",
+      "operation": "sendHeartbeat",
+      "inputs": [],
+      "outputs": [
+        "pong"
+      ],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 1416.0
+    },
+    {
+      "occurrence_id": "occ_12",
+      "interaction_id": "i8",
+      "order": 12,
+      "from": "CheckoutAPI",
+      "to": "Shopper",
+      "type": "reply",
+      "label": "orderConfirmed(): receiptId",
+      "label_lines": [
+        "orderConfirmed(): receiptId"
+      ],
+      "guard": "",
+      "operation": "orderConfirmed",
+      "inputs": [],
+      "outputs": [
+        "receiptId"
+      ],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 1484.0
+    }
+  ],
+  "activations": [
+    {
+      "lifeline_id": "Inventory",
+      "depth": 0,
+      "start_y": 310.0,
+      "end_y": 364.0
+    },
+    {
+      "lifeline_id": "PaymentGW",
+      "depth": 0,
+      "start_y": 430.0,
+      "end_y": 484.0
+    },
+    {
+      "lifeline_id": "CheckoutAPI",
+      "depth": 0,
+      "start_y": 174.0,
+      "end_y": 592.0
+    },
+    {
+      "lifeline_id": "LedgerDB",
+      "depth": 1,
+      "start_y": 952.0,
+      "end_y": 1016.0
+    },
+    {
+      "lifeline_id": "LedgerDB",
+      "depth": 0,
+      "start_y": 822.0,
+      "end_y": 1076.0
+    },
+    {
+      "lifeline_id": "Notifier",
+      "depth": 0,
+      "start_y": 1366.0,
+      "end_y": 1420.0
+    }
+  ],
+  "frames": [
+    {
+      "id": "frame_1_strict",
+      "parent_id": null,
+      "operator": "strict",
+      "header": "strict sequencing",
+      "depth": 0,
+      "style_kind": "strict",
+      "x": 22.0,
+      "y": 114.0,
+      "width": 1451.29,
+      "height": 1110.0,
+      "dividers": [
+        {
+          "y": 202.0,
+          "label": ""
+        }
+      ],
+      "covered_lifelines": [
+        "Shopper",
+        "CheckoutAPI",
+        "LedgerDB",
+        "Inventory",
+        "PaymentGW",
+        "Notifier"
+      ]
+    },
+    {
+      "id": "frame_2_assert",
+      "parent_id": "frame_1_strict",
+      "operator": "assert",
+      "header": "[total > 0]",
+      "depth": 1,
+      "style_kind": "default",
+      "x": 34.0,
+      "y": 216.0,
+      "width": 1427.29,
+      "height": 984.0,
+      "dividers": [],
+      "covered_lifelines": [
+        "Shopper",
+        "CheckoutAPI",
+        "LedgerDB",
+        "Inventory",
+        "PaymentGW",
+        "Notifier"
+      ]
+    },
+    {
+      "id": "frame_3_par",
+      "parent_id": "frame_2_assert",
+      "operator": "par",
+      "header": "",
+      "depth": 2,
+      "style_kind": "default",
+      "x": 46.0,
+      "y": 250.0,
+      "width": 1403.29,
+      "height": 264.0,
+      "dividers": [
+        {
+          "y": 388.0,
+          "label": ""
+        }
+      ],
+      "covered_lifelines": [
+        "Shopper",
+        "CheckoutAPI",
+        "LedgerDB",
+        "Inventory",
+        "PaymentGW",
+        "Notifier"
+      ]
+    },
+    {
+      "id": "frame_4_break",
+      "parent_id": "frame_2_assert",
+      "operator": "break",
+      "header": "[out_of_stock]",
+      "depth": 2,
+      "style_kind": "default",
+      "x": 46.0,
+      "y": 528.0,
+      "width": 1403.29,
+      "height": 186.0,
+      "dividers": [],
+      "covered_lifelines": [
+        "Shopper",
+        "CheckoutAPI",
+        "LedgerDB",
+        "Inventory",
+        "PaymentGW",
+        "Notifier"
+      ]
+    },
+    {
+      "id": "frame_5_critical",
+      "parent_id": "frame_2_assert",
+      "operator": "critical",
+      "header": "",
+      "depth": 2,
+      "style_kind": "critical",
+      "x": 46.0,
+      "y": 728.0,
+      "width": 1403.29,
+      "height": 448.0,
+      "dividers": [],
+      "covered_lifelines": [
+        "Shopper",
+        "CheckoutAPI",
+        "LedgerDB",
+        "Inventory",
+        "PaymentGW",
+        "Notifier"
+      ]
+    },
+    {
+      "id": "frame_6_consider",
+      "parent_id": "frame_5_critical",
+      "operator": "consider",
+      "header": "(i5, i6)",
+      "depth": 3,
+      "style_kind": "default",
+      "x": 58.0,
+      "y": 762.0,
+      "width": 1379.29,
+      "height": 390.0,
+      "dividers": [],
+      "covered_lifelines": [
+        "Shopper",
+        "CheckoutAPI",
+        "LedgerDB",
+        "Inventory",
+        "PaymentGW",
+        "Notifier"
+      ]
+    },
+    {
+      "id": "frame_7_neg",
+      "parent_id": "frame_6_consider",
+      "operator": "neg",
+      "header": "",
+      "depth": 4,
+      "style_kind": "neg",
+      "x": 70.0,
+      "y": 892.0,
+      "width": 1355.29,
+      "height": 140.0,
+      "dividers": [],
+      "covered_lifelines": [
+        "Shopper",
+        "CheckoutAPI",
+        "LedgerDB",
+        "Inventory",
+        "PaymentGW",
+        "Notifier"
+      ]
+    },
+    {
+      "id": "frame_8_seq",
+      "parent_id": null,
+      "operator": "seq",
+      "header": "weak sequencing",
+      "depth": 0,
+      "style_kind": "seq",
+      "x": 22.0,
+      "y": 1238.0,
+      "width": 1451.29,
+      "height": 328.0,
+      "dividers": [],
+      "covered_lifelines": [
+        "Shopper",
+        "CheckoutAPI",
+        "LedgerDB",
+        "Inventory",
+        "PaymentGW",
+        "Notifier"
+      ]
+    },
+    {
+      "id": "frame_9_ignore",
+      "parent_id": "frame_8_seq",
+      "operator": "ignore",
+      "header": "(i7)",
+      "depth": 1,
+      "style_kind": "default",
+      "x": 34.0,
+      "y": 1272.0,
+      "width": 1427.29,
+      "height": 270.0,
+      "dividers": [],
+      "covered_lifelines": [
+        "Shopper",
+        "CheckoutAPI",
+        "LedgerDB",
+        "Inventory",
+        "PaymentGW",
+        "Notifier"
+      ]
+    },
+    {
+      "id": "frame_10_seq",
+      "parent_id": "frame_9_ignore",
+      "operator": "seq",
+      "header": "weak sequencing",
+      "depth": 2,
+      "style_kind": "seq",
+      "x": 46.0,
+      "y": 1306.0,
+      "width": 1403.29,
+      "height": 212.0,
+      "dividers": [
+        {
+          "y": 1444.0,
+          "label": ""
+        }
+      ],
+      "covered_lifelines": [
+        "Shopper",
+        "CheckoutAPI",
+        "LedgerDB",
+        "Inventory",
+        "PaymentGW",
+        "Notifier"
+      ]
+    }
+  ],
+  "refs": [],
+  "notes": [
+    {
+      "kind": "note",
+      "anchor_id": "CheckoutAPI",
+      "lines": [
+        "Action: releaseHold()"
+      ],
+      "y": 612.0,
+      "height": 32.0
+    },
+    {
+      "kind": "terminal",
+      "anchor_id": null,
+      "lines": [
+        "stop 0"
+      ],
+      "y": 658.0,
+      "height": 32.0
+    },
+    {
+      "kind": "note",
+      "anchor_id": "LedgerDB",
+      "lines": [
+        "Action: lockRow()"
+      ],
+      "y": 846.0,
+      "height": 32.0
+    },
+    {
+      "kind": "note",
+      "anchor_id": "LedgerDB",
+      "lines": [
+        "Action: lockRow()"
+      ],
+      "y": 976.0,
+      "height": 32.0
+    },
+    {
+      "kind": "note",
+      "anchor_id": "LedgerDB",
+      "lines": [
+        "Action: unlockRow()"
+      ],
+      "y": 1096.0,
+      "height": 32.0
+    },
+    {
+      "kind": "terminal",
+      "anchor_id": null,
+      "lines": [
+        "final ◉"
+      ],
+      "y": 1580.0,
+      "height": 32.0
+    }
+  ],
+  "gates": [],
+  "warnings": [],
+  "diagnostics": []
+}

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1495.29 1678" width="1495.29" height="1678" font-family="Arial, Helvetica, sans-serif">
+<g id="layer-background">
+  <rect x="0" y="0" width="1495.29" height="1678" fill="white"/>
+  <rect x="10.0" y="10.0" width="1475.3" height="1652.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M10.0 10.0 H534.6 V23.0 L524.6 34.0 H10.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="19.0" y="27.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">sd Nested E-Commerce Checkout (All Combined Fragments &amp; Strict/Seq)</text>
+</g>
+<g id="layer-lifelines">
+  <rect x="108.0" y="48.0" width="114.0" height="40.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="165.0" y="62.0" text-anchor="middle" font-size="10.5" fill="#444">«actor»</text>
+  <text x="165.0" y="78.0" text-anchor="middle" font-size="13" fill="black" font-weight="bold">Shopper</text>
+  <path d="M165.0 88.0 L165.0 1646.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="434.9" y="48.0" width="114.0" height="40.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="491.9" y="62.0" text-anchor="middle" font-size="10.5" fill="#444">«boundary»</text>
+  <text x="491.9" y="78.0" text-anchor="middle" font-size="13" fill="black" font-weight="bold">CheckoutAPI</text>
+  <path d="M491.9 88.0 L491.9 1646.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="745.3" y="48.0" width="114.0" height="40.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="802.3" y="62.0" text-anchor="middle" font-size="10.5" fill="#444">«database»</text>
+  <text x="802.3" y="78.0" text-anchor="middle" font-size="13" fill="black" font-weight="bold">LedgerDB</text>
+  <path d="M802.3 88.0 L802.3 1646.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="921.3" y="48.0" width="114.0" height="40.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="978.3" y="62.0" text-anchor="middle" font-size="10.5" fill="#444">«control»</text>
+  <text x="978.3" y="78.0" text-anchor="middle" font-size="13" fill="black" font-weight="bold">Inventory</text>
+  <path d="M978.3 88.0 L978.3 1646.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="1097.3" y="48.0" width="114.0" height="40.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="1154.3" y="62.0" text-anchor="middle" font-size="10.5" fill="#444">«entity»</text>
+  <text x="1154.3" y="78.0" text-anchor="middle" font-size="13" fill="black" font-weight="bold">PaymentGW</text>
+  <path d="M1154.3 88.0 L1154.3 1646.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="1273.3" y="48.0" width="114.0" height="40.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="1330.3" y="73.0" text-anchor="middle" font-size="13.5" fill="black" font-weight="bold">Notifier</text>
+  <path d="M1330.3 88.0 L1330.3 1646.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+</g>
+<g id="layer-activations">
+  <rect x="973.3" y="310.0" width="10.0" height="54.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <rect x="1149.3" y="430.0" width="10.0" height="54.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <rect x="486.9" y="174.0" width="10.0" height="418.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <rect x="797.3" y="822.0" width="10.0" height="254.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <rect x="1325.3" y="1366.0" width="10.0" height="54.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <rect x="802.3" y="952.0" width="10.0" height="64.0" fill="white" stroke="black" stroke-width="1.2"/>
+</g>
+<g id="layer-frames">
+  <rect x="22.0" y="114.0" width="1451.3" height="1110.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M22.0 114.0 H93.4 V127.0 L83.4 138.0 H22.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="31.0" y="131.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">strict</text>
+  <rect x="99.4" y="118.0" width="117.4" height="17" fill="white"/>
+  <text x="101.4" y="131.0" text-anchor="start" font-size="12.5" fill="black">strict sequencing</text>
+  <path d="M22.0 202.0 L1473.3 202.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="34.0" y="216.0" width="1427.3" height="984.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M34.0 216.0 H108.3 V229.0 L98.3 240.0 H34.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="43.0" y="233.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">assert</text>
+  <rect x="114.3" y="220.0" width="74.5" height="17" fill="white"/>
+  <text x="116.3" y="233.0" text-anchor="start" font-size="12.5" fill="black">[total &gt; 0]</text>
+  <rect x="46.0" y="250.0" width="1403.3" height="264.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M46.0 250.0 H98.0 V263.0 L88.0 274.0 H46.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="55.0" y="267.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">par</text>
+  <path d="M46.0 388.0 L1449.3 388.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="46.0" y="528.0" width="1403.3" height="186.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M46.0 528.0 H112.6 V541.0 L102.6 552.0 H46.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="55.0" y="545.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">break</text>
+  <rect x="118.6" y="532.0" width="104.0" height="17" fill="white"/>
+  <text x="120.6" y="545.0" text-anchor="start" font-size="12.5" fill="black">[out_of_stock]</text>
+  <rect x="46.0" y="728.0" width="1403.3" height="448.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M46.0 728.0 H127.0 V741.0 L117.0 752.0 H46.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="55.0" y="745.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">critical</text>
+  <rect x="58.0" y="762.0" width="1379.3" height="390.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M58.0 762.0 H144.8 V775.0 L134.8 786.0 H58.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="67.0" y="779.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">consider</text>
+  <rect x="150.8" y="766.0" width="50.4" height="17" fill="white"/>
+  <text x="152.8" y="779.0" text-anchor="start" font-size="12.5" fill="black">(i5, i6)</text>
+  <rect x="70.0" y="892.0" width="1355.3" height="140.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M70.0 892.0 H122.0 V905.0 L112.0 916.0 H70.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="79.0" y="909.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">neg</text>
+  <rect x="22.0" y="1238.0" width="1451.3" height="328.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="7 4"/>
+  <path d="M22.0 1238.0 H74.0 V1251.0 L64.0 1262.0 H22.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="31.0" y="1255.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">seq</text>
+  <rect x="80.0" y="1242.0" width="108.5" height="17" fill="white"/>
+  <text x="82.0" y="1255.0" text-anchor="start" font-size="12.5" fill="black">weak sequencing</text>
+  <rect x="34.0" y="1272.0" width="1427.3" height="270.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M34.0 1272.0 H105.4 V1285.0 L95.4 1296.0 H34.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="43.0" y="1289.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">ignore</text>
+  <rect x="111.4" y="1276.0" width="29.9" height="17" fill="white"/>
+  <text x="113.4" y="1289.0" text-anchor="start" font-size="12.5" fill="black">(i7)</text>
+  <rect x="46.0" y="1306.0" width="1403.3" height="212.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="7 4"/>
+  <path d="M46.0 1306.0 H98.0 V1319.0 L88.0 1330.0 H46.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="55.0" y="1323.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">seq</text>
+  <rect x="104.0" y="1310.0" width="108.5" height="17" fill="white"/>
+  <text x="106.0" y="1323.0" text-anchor="start" font-size="12.5" fill="black">weak sequencing</text>
+  <path d="M46.0 1444.0 L1449.3 1444.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+</g>
+<g id="layer-refs">
+</g>
+<g id="layer-gates">
+</g>
+<g id="layer-messages">
+  <path d="M170.0 174.0 L486.9 174.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M475.9 169.0 L486.9 174.0 L475.9 179.0 Z" fill="black" stroke="black" stroke-width="1.2"/>
+  <text x="328.4" y="166.0" text-anchor="middle" font-size="13" fill="black">submitOrder(cartId, total)</text>
+  <path d="M496.9 310.0 L973.3 310.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M962.3 305.0 L973.3 310.0 L962.3 315.0 Z" fill="black" stroke="black" stroke-width="1.2"/>
+  <rect x="658.2" y="289.0" width="153.8" height="20.0" fill="white"/>
+  <text x="735.1" y="302.0" text-anchor="middle" font-size="13" fill="black">reserveStock(cartId)</text>
+  <path d="M973.3 360.0 L496.9 360.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M507.9 355.0 L496.9 360.0 L507.9 365.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="735.1" y="352.0" text-anchor="middle" font-size="13" fill="black">reserved</text>
+  <path d="M496.9 430.0 L1149.3 430.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M1138.3 425.0 L1149.3 430.0 L1138.3 435.0 Z" fill="black" stroke="black" stroke-width="1.2"/>
+  <rect x="768.5" y="409.0" width="109.2" height="20.0" fill="white"/>
+  <text x="823.1" y="422.0" text-anchor="middle" font-size="13" fill="black">preAuth(total)</text>
+  <path d="M1149.3 480.0 L496.9 480.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M507.9 475.0 L496.9 480.0 L507.9 485.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <rect x="789.4" y="459.0" width="67.4" height="20.0" fill="white"/>
+  <text x="823.1" y="472.0" text-anchor="middle" font-size="13" fill="black">authCode</text>
+  <path d="M486.9 588.0 L170.0 588.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M181.0 583.0 L170.0 588.0 L181.0 593.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="328.4" y="580.0" text-anchor="middle" font-size="13" fill="black">[!reserved] rejectOrder(): OUT_OF_STOCK</text>
+  <path d="M496.9 822.0 L797.3 822.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M786.3 817.0 L797.3 822.0 L786.3 827.0 Z" fill="black" stroke="black" stroke-width="1.2"/>
+  <text x="647.1" y="814.0" text-anchor="middle" font-size="13" fill="black">debitAccount(authCode, total)</text>
+  <path d="M496.9 952.0 L797.3 952.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M786.3 947.0 L797.3 952.0 L786.3 957.0 Z" fill="black" stroke="black" stroke-width="1.2"/>
+  <text x="647.1" y="944.0" text-anchor="middle" font-size="13" fill="black">debitAccount(authCode, total)</text>
+  <path d="M797.3 1072.0 L496.9 1072.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M507.9 1067.0 L496.9 1072.0 L507.9 1077.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="647.1" y="1064.0" text-anchor="middle" font-size="13" fill="black">[committed] confirmDebit(): receiptId</text>
+  <path d="M496.9 1366.0 L1325.3 1366.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M1314.3 1361.0 L1325.3 1366.0 L1314.3 1371.0 Z" fill="black" stroke="black" stroke-width="1.2"/>
+  <text x="911.1" y="1358.0" text-anchor="middle" font-size="13" fill="black">sendHeartbeat()</text>
+  <path d="M1325.3 1416.0 L496.9 1416.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M507.9 1411.0 L496.9 1416.0 L507.9 1421.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="911.1" y="1408.0" text-anchor="middle" font-size="13" fill="black">pong</text>
+  <path d="M486.9 1484.0 L170.0 1484.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M181.0 1479.0 L170.0 1484.0 L181.0 1489.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="328.4" y="1476.0" text-anchor="middle" font-size="13" fill="black">orderConfirmed(): receiptId</text>
+</g>
+<g id="layer-notes">
+  <path d="M410.6 612.0 H563.2 L573.2 622.0 V644.0 H410.6 Z" fill="#FFFDF6" stroke="black" stroke-width="1.2"/>
+  <path d="M563.2 612.0 V622.0 H573.2" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="491.9" y="631.0" text-anchor="middle" font-size="12" fill="black">Action: releaseHold()</text>
+  <path d="M699.6 658.0 H785.6 L795.6 668.0 V690.0 H699.6 Z" fill="#FFFDF6" stroke="black" stroke-width="1.2"/>
+  <path d="M785.6 658.0 V668.0 H795.6" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="747.6" y="677.0" text-anchor="middle" font-size="12" fill="black">stop 0</text>
+  <path d="M732.6 846.0 H862.0 L872.0 856.0 V878.0 H732.6 Z" fill="#FFFDF6" stroke="black" stroke-width="1.2"/>
+  <path d="M862.0 846.0 V856.0 H872.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="802.3" y="865.0" text-anchor="middle" font-size="12" fill="black">Action: lockRow()</text>
+  <path d="M732.6 976.0 H862.0 L872.0 986.0 V1008.0 H732.6 Z" fill="#FFFDF6" stroke="black" stroke-width="1.2"/>
+  <path d="M862.0 976.0 V986.0 H872.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="802.3" y="995.0" text-anchor="middle" font-size="12" fill="black">Action: lockRow()</text>
+  <path d="M725.5 1096.0 H869.1 L879.1 1106.0 V1128.0 H725.5 Z" fill="#FFFDF6" stroke="black" stroke-width="1.2"/>
+  <path d="M869.1 1096.0 V1106.0 H879.1" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="802.3" y="1115.0" text-anchor="middle" font-size="12" fill="black">Action: unlockRow()</text>
+  <path d="M699.6 1580.0 H785.6 L795.6 1590.0 V1612.0 H699.6 Z" fill="#FFFDF6" stroke="black" stroke-width="1.2"/>
+  <path d="M785.6 1580.0 V1590.0 H795.6" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="747.6" y="1599.0" text-anchor="middle" font-size="12" fill="black">final ◉</text>
+</g>
+</svg>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 974.12 1098" width="974.12" height="1098" font-family="Arial, Helvetica, sans-serif">
+<g id="layer-background">
+  <rect x="0" y="0" width="974.12" height="1098" fill="white"/>
+  <rect x="10.0" y="10.0" width="954.1" height="1072.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M10.0 10.0 H416.0 V23.0 L406.0 34.0 H10.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="19.0" y="27.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">sd Cross-Diagram Compatibility (SMD &amp; AD Attributes)</text>
+</g>
+<g id="layer-lifelines">
+  <rect x="60.0" y="48.0" width="114.0" height="40.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="117.0" y="62.0" text-anchor="middle" font-size="10.5" fill="#444">«actor»</text>
+  <text x="117.0" y="78.0" text-anchor="middle" font-size="13" fill="black" font-weight="bold">Customer</text>
+  <path d="M117.0 88.0 L117.0 1066.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="401.9" y="48.0" width="114.0" height="40.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="458.9" y="62.0" text-anchor="middle" font-size="10.5" fill="#444">«boundary»</text>
+  <text x="458.9" y="78.0" text-anchor="middle" font-size="13" fill="black" font-weight="bold">Portal</text>
+  <path d="M458.9 88.0 L458.9 1066.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="624.1" y="48.0" width="114.0" height="40.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="681.1" y="62.0" text-anchor="middle" font-size="10.5" fill="#444">«control»</text>
+  <text x="681.1" y="78.0" text-anchor="middle" font-size="13" fill="black" font-weight="bold">Worker</text>
+  <path d="M681.1 88.0 L681.1 1066.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="800.1" y="48.0" width="114.0" height="40.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="857.1" y="62.0" text-anchor="middle" font-size="10.5" fill="#444">«database»</text>
+  <text x="857.1" y="78.0" text-anchor="middle" font-size="13" fill="black" font-weight="bold">Ledger</text>
+  <path d="M857.1 88.0 L857.1 1066.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+</g>
+<g id="layer-activations">
+  <rect x="676.1" y="408.0" width="10.0" height="54.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <rect x="852.1" y="528.0" width="10.0" height="54.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <rect x="453.9" y="232.0" width="10.0" height="814.0" fill="white" stroke="black" stroke-width="1.2"/>
+</g>
+<g id="layer-frames">
+  <rect x="22.0" y="348.0" width="930.1" height="264.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M22.0 348.0 H74.0 V361.0 L64.0 372.0 H22.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="31.0" y="365.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">par</text>
+  <path d="M22.0 486.0 L952.1 486.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="22.0" y="764.0" width="930.1" height="176.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M22.0 764.0 H74.0 V777.0 L64.0 788.0 H22.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="31.0" y="781.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">alt</text>
+  <path d="M22.0 868.0 L952.1 868.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+</g>
+<g id="layer-refs">
+</g>
+<g id="layer-gates">
+</g>
+<g id="layer-messages">
+  <path d="M122.0 232.0 L453.9 232.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M442.9 227.0 L453.9 232.0 L442.9 237.0 Z" fill="black" stroke="black" stroke-width="1.2"/>
+  <text x="287.9" y="224.0" text-anchor="middle" font-size="13" fill="black">requestTransfer(amount)</text>
+  <path d="M463.9 408.0 L676.1 408.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M665.1 403.0 L676.1 408.0 L665.1 413.0 Z" fill="black" stroke="black" stroke-width="1.2"/>
+  <text x="570.0" y="400.0" text-anchor="middle" font-size="13" fill="black">checkCompliance(amount)</text>
+  <path d="M676.1 458.0 L463.9 458.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M474.9 453.0 L463.9 458.0 L474.9 463.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="570.0" y="450.0" text-anchor="middle" font-size="13" fill="black">passed</text>
+  <path d="M463.9 528.0 L852.1 528.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M841.1 523.0 L852.1 528.0 L841.1 533.0 Z" fill="black" stroke="black" stroke-width="1.2"/>
+  <rect x="579.7" y="507.0" width="156.6" height="20.0" fill="white"/>
+  <text x="658.0" y="520.0" text-anchor="middle" font-size="13" fill="black">checkBalance(amount)</text>
+  <path d="M852.1 578.0 L463.9 578.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M474.9 573.0 L463.9 578.0 L474.9 583.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <rect x="619.6" y="557.0" width="76.7" height="20.0" fill="white"/>
+  <text x="658.0" y="570.0" text-anchor="middle" font-size="13" fill="black">sufficient</text>
+  <path d="M453.9 840.0 L122.0 840.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M133.0 835.0 L122.0 840.0 L133.0 845.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="287.9" y="816.0" text-anchor="middle" font-size="13" fill="black">[passed &amp;&amp; sufficient] confirmTransfer():</text>
+  <text x="287.9" y="832.0" text-anchor="middle" font-size="13" fill="black">txHash</text>
+</g>
+<g id="layer-notes">
+  <path d="M425.8 114.0 H538.3 L548.3 124.0 V146.0 H425.8 Z" fill="#FFFDF6" stroke="black" stroke-width="1.2"/>
+  <path d="M538.3 114.0 V124.0 H548.3" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="487.1" y="133.0" text-anchor="middle" font-size="12" fill="black">pseudo(initial)</text>
+  <path d="M349.1 160.0 H615.1 L625.1 170.0 V192.0 H349.1 Z" fill="#FFFDF6" stroke="black" stroke-width="1.2"/>
+  <path d="M615.1 160.0 V170.0 H625.1" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="487.1" y="179.0" text-anchor="middle" font-size="12" fill="black">defer(cancel), invariant(balance &gt;= 0)</text>
+  <path d="M293.3 256.0 H670.9 L680.9 266.0 V288.0 H293.3 Z" fill="#FFFDF6" stroke="black" stroke-width="1.2"/>
+  <path d="M670.9 256.0 V266.0 H680.9" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="487.1" y="275.0" text-anchor="middle" font-size="12" fill="black">swimlanes(FrontOffice, BackOffice), inlane(BackOffice)</text>
+  <path d="M439.1 302.0 H525.1 L535.1 312.0 V334.0 H439.1 Z" fill="#FFFDF6" stroke="black" stroke-width="1.2"/>
+  <path d="M525.1 302.0 V312.0 H535.1" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="487.1" y="321.0" text-anchor="middle" font-size="12" fill="black">fork</text>
+  <path d="M439.1 626.0 H525.1 L535.1 636.0 V658.0 H439.1 Z" fill="#FFFDF6" stroke="black" stroke-width="1.2"/>
+  <path d="M525.1 626.0 V636.0 H535.1" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="487.1" y="645.0" text-anchor="middle" font-size="12" fill="black">join</text>
+  <path d="M391.5 672.0 H572.6 L582.6 682.0 V704.0 H391.5 Z" fill="#FFFDF6" stroke="black" stroke-width="1.2"/>
+  <path d="M572.6 672.0 V682.0 H582.6" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="487.1" y="691.0" text-anchor="middle" font-size="12" fill="black">pseudo(choice, retry &lt; 3)</text>
+  <path d="M338.8 718.0 H625.3 L635.3 728.0 V750.0 H338.8 Z" fill="#FFFDF6" stroke="black" stroke-width="1.2"/>
+  <path d="M625.3 718.0 V728.0 H635.3" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="487.1" y="737.0" text-anchor="middle" font-size="12" fill="black">interrupt(timeout), catch(TimeoutError)</text>
+  <path d="M439.1 884.0 H525.1 L535.1 894.0 V916.0 H439.1 Z" fill="#FFFDF6" stroke="black" stroke-width="1.2"/>
+  <path d="M525.1 884.0 V894.0 H535.1" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="487.1" y="903.0" text-anchor="middle" font-size="12" fill="black">continue C</text>
+  <path d="M433.0 954.0 H531.1 L541.1 964.0 V986.0 H433.0 Z" fill="#FFFDF6" stroke="black" stroke-width="1.2"/>
+  <path d="M531.1 954.0 V964.0 H541.1" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="487.1" y="973.0" text-anchor="middle" font-size="12" fill="black">activityFinal</text>
+  <path d="M439.1 1000.0 H525.1 L535.1 1010.0 V1032.0 H439.1 Z" fill="#FFFDF6" stroke="black" stroke-width="1.2"/>
+  <path d="M525.1 1000.0 V1010.0 H535.1" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="487.1" y="1019.0" text-anchor="middle" font-size="12" fill="black">continue ©</text>
+</g>
+</svg>

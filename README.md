@@ -162,10 +162,22 @@ python -m unittest discover -s tests -v
 
 ---
 
-## Group C 交接整合模組（`handoff/group-c-to-b`）
+## Group A + B + C 跨組整合 Final Project（`C-01` ～ `C-07` 已完成）
 
-本專案已合併來自 Group C（`https://github.com/chiahonglin1124-cyber/UML-Sequence-Renderer.git`，分支 `handoff/group-c-to-b` @ `daf0387`）的跨組交接內容，保留 Group B 作為應用程式與解析器基底，並納入 Group C 的 SVG 輔助模組、範例與交接規格：
+本專案已完成三組優勢整合（詳見 [docs/group-c-handoff/INTEGRATION_REPORT.md](docs/group-c-handoff/INTEGRATION_REPORT.md)）：
+- **Group B（基底）**：`parser.py`、`schema.json` v1.0、8 欄位 GIT 載入、`main.py` 批次流程
+- **Group A（主要 SVG 外觀，來源留存於 `group_a/`）**：`integrated_renderer.mjs` 保留 Group A 的標準 UML 2.5 `sd` 外框、五邊形標籤、生命線白底遮罩與生命週期圖示
+- **Group C（補強模組）**：直接串接 `src/frames.js`（`getGatePosition` 四邊 Gate 座標）與 `src/validation.js`（幾何驗證）
 
-- **交接規格文件**：`docs/group-c-handoff/assignment.md`（含中英文分工圖 `docs/group-c-handoff/images/`）
-- **可選用 SVG 輔助模組**：`src/messageArrows.js`、`src/fragments.js`、`src/frames.js`、`src/validation.js`、`src/layoutAdapter.js`、`src/fragmentAdapter.js`、`src/sequenceRenderer.js`、`basicGraphics.js`
-- **Group C 參考測試與展示**：`basicGraphics.test.js`、`demo-*.html`、`tests/test-*.html`、`layout-*.json`、`src/parser/`（Java 參考實作）
+```bash
+# 批次透過 A+B+C 整合路徑產出全部 5 個案例 SVG
+python main.py --all-cases test_cases --format integrated -o examples/integrated/ --save-ast
+
+# 啟動 A+B+C 整合互動網頁預覽與 SVG 下載（預設 http://127.0.0.1:8780）
+python integrated_web.py
+
+# 執行完整跨組回歸測試（Python 41 項 + Node 10 項）
+python -m unittest discover -s tests -v
+node --test basicGraphics.test.js
+node --test tests/test_integrated_renderer.mjs
+```

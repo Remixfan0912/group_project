@@ -1,0 +1,312 @@
+{
+  "render_model_version": "1.0",
+  "source_schema_version": "1.0",
+  "title": "Long Labels Anti-Overlap & Special Character Escaping",
+  "canvas": {
+    "width": 1333.56,
+    "height": 748.0,
+    "header_top_y": 48.0,
+    "header_box_height": 40.0,
+    "lifeline_start_y": 88.0,
+    "lifeline_end_y": 716.0
+  },
+  "sd_frame": {
+    "id": "sd",
+    "x": 10.0,
+    "y": 10.0,
+    "width": 1313.56,
+    "height": 722.0,
+    "label": "sd Long Labels Anti-Overlap & Special Character Escaping"
+  },
+  "lifelines": [
+    {
+      "id": "WebClient",
+      "name": "WebClient",
+      "role": "actor",
+      "order": 0,
+      "center_x": 117.0,
+      "box_width": 114.0,
+      "box_left_x": 60.0
+    },
+    {
+      "id": "APIGateway",
+      "name": "APIGateway",
+      "role": "boundary",
+      "order": 1,
+      "center_x": 458.67,
+      "box_width": 114.0,
+      "box_left_x": 401.67
+    },
+    {
+      "id": "OrderService",
+      "name": "OrderService",
+      "role": "control",
+      "order": 2,
+      "center_x": 723.23,
+      "box_width": 120.66,
+      "box_left_x": 662.9
+    },
+    {
+      "id": "RiskEngine",
+      "name": "RiskEngine",
+      "role": "entity",
+      "order": 3,
+      "center_x": 1024.04,
+      "box_width": 114.0,
+      "box_left_x": 967.04
+    },
+    {
+      "id": "PaymentProvider",
+      "name": "PaymentProvider",
+      "role": "participant",
+      "order": 4,
+      "center_x": 1200.04,
+      "box_width": 147.03,
+      "box_left_x": 1126.52
+    }
+  ],
+  "messages": [
+    {
+      "occurrence_id": "occ_1",
+      "interaction_id": "i1",
+      "order": 1,
+      "from": "WebClient",
+      "to": "APIGateway",
+      "type": "sync",
+      "label": "[session_valid && quota < 100%] create_international_settlement_order(merchant_id, currency_code, amount_cents, idempotency_key)",
+      "label_lines": [
+        "[session_valid && quota < 100%]",
+        "create_international_settlement_order(",
+        "merchant_id, currency_code, amount_cents,",
+        "idempotency_key)"
+      ],
+      "guard": "session_valid && quota < 100%",
+      "operation": "create_international_settlement_order",
+      "inputs": [
+        "merchant_id",
+        "currency_code",
+        "amount_cents",
+        "idempotency_key"
+      ],
+      "outputs": [],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 188.0
+    },
+    {
+      "occurrence_id": "occ_2",
+      "interaction_id": "i2",
+      "order": 2,
+      "from": "APIGateway",
+      "to": "OrderService",
+      "type": "sync",
+      "label": "validate_and_enrich_payload(payload<OrderDTO>, headers[0])",
+      "label_lines": [
+        "validate_and_enrich_payload(",
+        "payload<OrderDTO>, headers[0])"
+      ],
+      "guard": "",
+      "operation": "validate_and_enrich_payload",
+      "inputs": [
+        "payload<OrderDTO>",
+        "headers[0]"
+      ],
+      "outputs": [],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 254.0
+    },
+    {
+      "occurrence_id": "occ_3",
+      "interaction_id": "i3",
+      "order": 3,
+      "from": "OrderService",
+      "to": "RiskEngine",
+      "type": "sync",
+      "label": "evaluate_fraud_rules(customer_tier, ip_address, velocity_1h)",
+      "label_lines": [
+        "evaluate_fraud_rules(customer_tier,",
+        "ip_address, velocity_1h)"
+      ],
+      "guard": "",
+      "operation": "evaluate_fraud_rules",
+      "inputs": [
+        "customer_tier",
+        "ip_address",
+        "velocity_1h"
+      ],
+      "outputs": [],
+      "actions": "audit_log(\"risk_checked\")",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 354.0
+    },
+    {
+      "occurrence_id": "occ_4",
+      "interaction_id": "i3",
+      "order": 4,
+      "from": "RiskEngine",
+      "to": "OrderService",
+      "type": "reply",
+      "label": "risk_score, decision_flag",
+      "label_lines": [
+        "risk_score, decision_flag"
+      ],
+      "guard": "",
+      "operation": "evaluate_fraud_rules",
+      "inputs": [],
+      "outputs": [
+        "risk_score",
+        "decision_flag"
+      ],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 450.0
+    },
+    {
+      "occurrence_id": "occ_5",
+      "interaction_id": "i4",
+      "order": 5,
+      "from": "OrderService",
+      "to": "PaymentProvider",
+      "type": "sync",
+      "label": "[decision_flag == \"ALLOW\"] capture_settlement_funds(tx_id, amount_cents, fee_rate * 100%)",
+      "label_lines": [
+        "[decision_flag == \"ALLOW\"]",
+        "capture_settlement_funds(tx_id,",
+        "amount_cents, fee_rate * 100%)"
+      ],
+      "guard": "decision_flag == \"ALLOW\"",
+      "operation": "capture_settlement_funds",
+      "inputs": [
+        "tx_id",
+        "amount_cents",
+        "fee_rate * 100%"
+      ],
+      "outputs": [],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 532.0
+    },
+    {
+      "occurrence_id": "occ_6",
+      "interaction_id": "i4",
+      "order": 6,
+      "from": "PaymentProvider",
+      "to": "OrderService",
+      "type": "reply",
+      "label": "settlement_ref",
+      "label_lines": [
+        "settlement_ref"
+      ],
+      "guard": "",
+      "operation": "capture_settlement_funds",
+      "inputs": [],
+      "outputs": [
+        "settlement_ref"
+      ],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 582.0
+    },
+    {
+      "occurrence_id": "occ_7",
+      "interaction_id": "i5",
+      "order": 7,
+      "from": "APIGateway",
+      "to": "WebClient",
+      "type": "reply",
+      "label": "respond_order_created(): order_id, settlement_ref",
+      "label_lines": [
+        "respond_order_created(): order_id,",
+        "settlement_ref"
+      ],
+      "guard": "",
+      "operation": "respond_order_created",
+      "inputs": [],
+      "outputs": [
+        "order_id",
+        "settlement_ref"
+      ],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 672.0
+    }
+  ],
+  "activations": [
+    {
+      "lifeline_id": "RiskEngine",
+      "depth": 0,
+      "start_y": 354.0,
+      "end_y": 454.0
+    },
+    {
+      "lifeline_id": "PaymentProvider",
+      "depth": 0,
+      "start_y": 532.0,
+      "end_y": 586.0
+    },
+    {
+      "lifeline_id": "APIGateway",
+      "depth": 0,
+      "start_y": 188.0,
+      "end_y": 676.0
+    },
+    {
+      "lifeline_id": "OrderService",
+      "depth": 0,
+      "start_y": 254.0,
+      "end_y": 696.0
+    }
+  ],
+  "frames": [
+    {
+      "id": "frame_1_opt",
+      "parent_id": null,
+      "operator": "opt",
+      "header": "[risk_score < 80 && tier != \"blocked\"]",
+      "depth": 0,
+      "style_kind": "default",
+      "x": 22.0,
+      "y": 278.0,
+      "width": 1289.56,
+      "height": 338.0,
+      "dividers": [],
+      "covered_lifelines": [
+        "WebClient",
+        "APIGateway",
+        "OrderService",
+        "RiskEngine",
+        "PaymentProvider"
+      ]
+    }
+  ],
+  "refs": [],
+  "notes": [
+    {
+      "kind": "note",
+      "anchor_id": "RiskEngine",
+      "lines": [
+        "Action: audit_log(\"risk_checked\")"
+      ],
+      "y": 378.0,
+      "height": 32.0
+    }
+  ],
+  "gates": [],
+  "warnings": [],
+  "diagnostics": []
+}

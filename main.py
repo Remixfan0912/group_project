@@ -10,12 +10,45 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+import subprocess
 import sys
+import tempfile
 from typing import Any, Mapping, Sequence
 
+import integrated_adapter
 import parser as pa_parser
 import renderer as puml_renderer
 import svg_renderer
+
+
+_INTEGRATED_RENDERER_JS = Path(__file__).with_name("integrated_renderer.mjs")
+
+
+def render_integrated_abc_svg(
+    document: dict[str, Any],
+    *,
+    message_metadata: Mapping[str, Mapping[str, Any]] | None = None,
+    gates: list[Mapping[str, Any]] | None = None,
+) -> tuple[dict[str, Any], str]:
+    """Run B->A/C adapter and invoke integrated_renderer.mjs (Group A style + Group C helpers)."""
+    render_model = integrated_adapter.adapt_document(
+        document,
+        message_metadata=message_metadata,
+        gates=gates,
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+        model_path = Path(tmp) / "render_model.json"
+        out_svg = Path(tmp) / "diagram.svg"
+        model_path.write_text(json.dumps(render_model, ensure_ascii=False), encoding="utf-8")
+        proc = subprocess.run(
+            ["node", str(_INTEGRATED_RENDERER_JS), str(model_path), "-o", str(out_svg)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if proc.returncode != 0:
+            raise ValueError(f"integrated_renderer.mjs failed: {proc.stderr.strip() or proc.returncode}")
+        return render_model, out_svg.read_text(encoding="utf-8")
 
 
 def run_pipeline(
@@ -123,11 +156,17 @@ def run_case_file(
         lifeline_roles=spec.get("lifeline_roles"),
         strict_git=strict_git,
     )
-    svg_source = (
-        svg_renderer.render_svg(document)
-        if output_format in {"svg", "both"}
-        else None
-    )
+    render_model: dict[str, Any] | None = None
+    if output_format == "integrated":
+        render_model, svg_source = render_integrated_abc_svg(
+            document,
+            message_metadata=spec.get("message_metadata"),
+            gates=spec.get("gates"),
+        )
+    elif output_format in {"svg", "both"}:
+        svg_source = svg_renderer.render_svg(document)
+    else:
+        svg_source = None
     written: list[Path] = []
     if output_dir is not None:
         puml_path = (
@@ -137,7 +176,7 @@ def run_case_file(
         )
         svg_path = (
             (output_dir / f"{case_path.stem}.svg")
-            if output_format in {"svg", "both"}
+            if output_format in {"svg", "both", "integrated"}
             else None
         )
         ast_path = (output_dir / f"{case_path.stem}.ast.json") if save_ast else None
@@ -150,6 +189,13 @@ def run_case_file(
             svg_path=svg_path,
             plantuml_jar=plantuml_jar,
         )
+        if save_ast and render_model is not None:
+            rm_path = output_dir / f"{case_path.stem}.render_model.json"
+            rm_path.write_text(
+                json.dumps(render_model, ensure_ascii=False, indent=2) + "\n",
+                encoding="utf-8",
+            )
+            written.append(rm_path)
     return {
         "case": case_path.name,
         "title": document["metadata"].get("title", case_path.stem),
@@ -188,9 +234,9 @@ def _build_cli() -> argparse.ArgumentParser:
     cli.add_argument("--title", default=None, help="Optional diagram title for --expr/--expr-file")
     cli.add_argument(
         "--format",
-        choices=("plantuml", "svg", "both"),
+        choices=("plantuml", "svg", "both", "integrated"),
         default="plantuml",
-        help="Output diagram format: plantuml (default), zero-dependency svg, or both",
+        help="Output diagram format: plantuml (default), svg, both, or integrated (Group B->A+C)",
     )
     cli.add_argument(
         "-o",
@@ -245,7 +291,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 output_format=args.format,
             )
             if args.output is None:
-                if args.format == "svg":
+                if args.format in {"svg", "integrated"}:
                     print(result["svg"], end="")
                 else:
                     print(result["plantuml"], end="")

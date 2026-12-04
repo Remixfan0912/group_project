@@ -1,0 +1,255 @@
+{
+  "render_model_version": "1.0",
+  "source_schema_version": "1.0",
+  "title": "Login and Retry Flow",
+  "canvas": {
+    "width": 652.69,
+    "height": 728.0,
+    "header_top_y": 48.0,
+    "header_box_height": 40.0,
+    "lifeline_start_y": 88.0,
+    "lifeline_end_y": 696.0
+  },
+  "sd_frame": {
+    "id": "sd",
+    "x": 10.0,
+    "y": 10.0,
+    "width": 632.69,
+    "height": 702.0,
+    "label": "sd Login and Retry Flow"
+  },
+  "lifelines": [
+    {
+      "id": "Client",
+      "name": "Client",
+      "role": "actor",
+      "order": 0,
+      "center_x": 129.0,
+      "box_width": 114.0,
+      "box_left_x": 72.0
+    },
+    {
+      "id": "AuthService",
+      "name": "AuthService",
+      "role": "participant",
+      "order": 1,
+      "center_x": 347.69,
+      "box_width": 114.0,
+      "box_left_x": 290.69
+    },
+    {
+      "id": "UserDB",
+      "name": "UserDB",
+      "role": "database",
+      "order": 2,
+      "center_x": 523.69,
+      "box_width": 114.0,
+      "box_left_x": 466.69
+    }
+  ],
+  "messages": [
+    {
+      "occurrence_id": "occ_1",
+      "interaction_id": "i1",
+      "order": 1,
+      "from": "Client",
+      "to": "AuthService",
+      "type": "sync",
+      "label": "login(user, pwd)",
+      "label_lines": [
+        "login(user, pwd)"
+      ],
+      "guard": "",
+      "operation": "login",
+      "inputs": [
+        "user",
+        "pwd"
+      ],
+      "outputs": [],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 140.0
+    },
+    {
+      "occurrence_id": "occ_2",
+      "interaction_id": "i2",
+      "order": 2,
+      "from": "AuthService",
+      "to": "UserDB",
+      "type": "sync",
+      "label": "verify(user)",
+      "label_lines": [
+        "verify(user)"
+      ],
+      "guard": "",
+      "operation": "verify",
+      "inputs": [
+        "user"
+      ],
+      "outputs": [],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 224.0
+    },
+    {
+      "occurrence_id": "occ_3",
+      "interaction_id": "i2",
+      "order": 3,
+      "from": "UserDB",
+      "to": "AuthService",
+      "type": "reply",
+      "label": "ok",
+      "label_lines": [
+        "ok"
+      ],
+      "guard": "",
+      "operation": "verify",
+      "inputs": [],
+      "outputs": [
+        "ok"
+      ],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 274.0
+    },
+    {
+      "occurrence_id": "occ_4",
+      "interaction_id": "i3",
+      "order": 4,
+      "from": "AuthService",
+      "to": "Client",
+      "type": "reply",
+      "label": "[ok] issueToken(): token",
+      "label_lines": [
+        "[ok] issueToken(): token"
+      ],
+      "guard": "ok",
+      "operation": "issueToken",
+      "inputs": [],
+      "outputs": [
+        "token"
+      ],
+      "actions": "logSuccess()",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 358.0
+    }
+  ],
+  "activations": [
+    {
+      "lifeline_id": "UserDB",
+      "depth": 0,
+      "start_y": 224.0,
+      "end_y": 278.0
+    },
+    {
+      "lifeline_id": "AuthService",
+      "depth": 0,
+      "start_y": 140.0,
+      "end_y": 362.0
+    }
+  ],
+  "frames": [
+    {
+      "id": "frame_1_loop",
+      "parent_id": null,
+      "operator": "loop",
+      "header": "(1, 3) [retry]",
+      "depth": 0,
+      "style_kind": "default",
+      "x": 22.0,
+      "y": 164.0,
+      "width": 608.69,
+      "height": 298.0,
+      "dividers": [],
+      "covered_lifelines": [
+        "Client",
+        "AuthService",
+        "UserDB"
+      ]
+    },
+    {
+      "id": "frame_2_opt",
+      "parent_id": "frame_1_loop",
+      "operator": "opt",
+      "header": "[valid]",
+      "depth": 1,
+      "style_kind": "default",
+      "x": 34.0,
+      "y": 298.0,
+      "width": 584.69,
+      "height": 140.0,
+      "dividers": [],
+      "covered_lifelines": [
+        "Client",
+        "AuthService",
+        "UserDB"
+      ]
+    },
+    {
+      "id": "frame_3_alt",
+      "parent_id": null,
+      "operator": "alt",
+      "header": "[ok]",
+      "depth": 0,
+      "style_kind": "default",
+      "x": 22.0,
+      "y": 476.0,
+      "width": 608.69,
+      "height": 186.0,
+      "dividers": [
+        {
+          "y": 580.0,
+          "label": "[not ok]"
+        }
+      ],
+      "covered_lifelines": [
+        "Client",
+        "AuthService",
+        "UserDB"
+      ]
+    }
+  ],
+  "refs": [
+    {
+      "target": "SessionStart",
+      "lines": [
+        "SessionStart"
+      ],
+      "y": 510.0,
+      "height": 50.0,
+      "x": 34.0,
+      "width": 584.69
+    }
+  ],
+  "notes": [
+    {
+      "kind": "note",
+      "anchor_id": "AuthService",
+      "lines": [
+        "Action: logSuccess()"
+      ],
+      "y": 382.0,
+      "height": 32.0
+    },
+    {
+      "kind": "raise",
+      "anchor_id": null,
+      "lines": [
+        "raise[AuthFailed]"
+      ],
+      "y": 606.0,
+      "height": 32.0
+    }
+  ],
+  "gates": [],
+  "warnings": [],
+  "diagnostics": []
+}

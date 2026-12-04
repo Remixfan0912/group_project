@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1333.56 748" width="1333.56" height="748" font-family="Arial, Helvetica, sans-serif">
+<g id="layer-background">
+  <rect x="0" y="0" width="1333.56" height="748" fill="white"/>
+  <rect x="10.0" y="10.0" width="1313.6" height="722.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M10.0 10.0 H435.3 V23.0 L425.3 34.0 H10.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="19.0" y="27.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">sd Long Labels Anti-Overlap &amp; Special Character Escaping</text>
+</g>
+<g id="layer-lifelines">
+  <rect x="60.0" y="48.0" width="114.0" height="40.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="117.0" y="62.0" text-anchor="middle" font-size="10.5" fill="#444">«actor»</text>
+  <text x="117.0" y="78.0" text-anchor="middle" font-size="13" fill="black" font-weight="bold">WebClient</text>
+  <path d="M117.0 88.0 L117.0 716.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="401.7" y="48.0" width="114.0" height="40.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="458.7" y="62.0" text-anchor="middle" font-size="10.5" fill="#444">«boundary»</text>
+  <text x="458.7" y="78.0" text-anchor="middle" font-size="13" fill="black" font-weight="bold">APIGateway</text>
+  <path d="M458.7 88.0 L458.7 716.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="662.9" y="48.0" width="120.7" height="40.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="723.2" y="62.0" text-anchor="middle" font-size="10.5" fill="#444">«control»</text>
+  <text x="723.2" y="78.0" text-anchor="middle" font-size="13" fill="black" font-weight="bold">OrderService</text>
+  <path d="M723.2 88.0 L723.2 716.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="967.0" y="48.0" width="114.0" height="40.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="1024.0" y="62.0" text-anchor="middle" font-size="10.5" fill="#444">«entity»</text>
+  <text x="1024.0" y="78.0" text-anchor="middle" font-size="13" fill="black" font-weight="bold">RiskEngine</text>
+  <path d="M1024.0 88.0 L1024.0 716.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="1126.5" y="48.0" width="147.0" height="40.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="1200.0" y="73.0" text-anchor="middle" font-size="13.5" fill="black" font-weight="bold">PaymentProvider</text>
+  <path d="M1200.0 88.0 L1200.0 716.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+</g>
+<g id="layer-activations">
+  <rect x="1019.0" y="354.0" width="10.0" height="100.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <rect x="1195.0" y="532.0" width="10.0" height="54.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <rect x="453.7" y="188.0" width="10.0" height="488.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <rect x="718.2" y="254.0" width="10.0" height="442.0" fill="white" stroke="black" stroke-width="1.2"/>
+</g>
+<g id="layer-frames">
+  <rect x="22.0" y="278.0" width="1289.6" height="338.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M22.0 278.0 H74.0 V291.0 L64.0 302.0 H22.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="31.0" y="295.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">opt</text>
+  <rect x="80.0" y="282.0" width="254.0" height="17" fill="white"/>
+  <text x="82.0" y="295.0" text-anchor="start" font-size="12.5" fill="black">[risk_score &lt; 80 &amp;&amp; tier != &quot;blocked&quot;]</text>
+</g>
+<g id="layer-refs">
+</g>
+<g id="layer-gates">
+</g>
+<g id="layer-messages">
+  <path d="M122.0 188.0 L453.7 188.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M442.7 183.0 L453.7 188.0 L442.7 193.0 Z" fill="black" stroke="black" stroke-width="1.2"/>
+  <text x="287.8" y="132.0" text-anchor="middle" font-size="13" fill="black">[session_valid &amp;&amp; quota &lt; 100%]</text>
+  <text x="287.8" y="148.0" text-anchor="middle" font-size="13" fill="black">create_international_settlement_order(</text>
+  <text x="287.8" y="164.0" text-anchor="middle" font-size="13" fill="black">merchant_id, currency_code, amount_cents,</text>
+  <text x="287.8" y="180.0" text-anchor="middle" font-size="13" fill="black">idempotency_key)</text>
+  <path d="M463.7 254.0 L718.2 254.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M707.2 249.0 L718.2 254.0 L707.2 259.0 Z" fill="black" stroke="black" stroke-width="1.2"/>
+  <text x="591.0" y="230.0" text-anchor="middle" font-size="13" fill="black">validate_and_enrich_payload(</text>
+  <text x="591.0" y="246.0" text-anchor="middle" font-size="13" fill="black">payload&lt;OrderDTO&gt;, headers[0])</text>
+  <path d="M728.2 354.0 L1019.0 354.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M1008.0 349.0 L1019.0 354.0 L1008.0 359.0 Z" fill="black" stroke="black" stroke-width="1.2"/>
+  <text x="873.6" y="330.0" text-anchor="middle" font-size="13" fill="black">evaluate_fraud_rules(customer_tier,</text>
+  <text x="873.6" y="346.0" text-anchor="middle" font-size="13" fill="black">ip_address, velocity_1h)</text>
+  <path d="M1019.0 450.0 L728.2 450.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M739.2 445.0 L728.2 450.0 L739.2 455.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="873.6" y="442.0" text-anchor="middle" font-size="13" fill="black">risk_score, decision_flag</text>
+  <path d="M728.2 532.0 L1195.0 532.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M1184.0 527.0 L1195.0 532.0 L1184.0 537.0 Z" fill="black" stroke="black" stroke-width="1.2"/>
+  <rect x="845.3" y="479.0" width="232.7" height="52.0" fill="white"/>
+  <text x="961.6" y="492.0" text-anchor="middle" font-size="13" fill="black">[decision_flag == &quot;ALLOW&quot;]</text>
+  <text x="961.6" y="508.0" text-anchor="middle" font-size="13" fill="black">capture_settlement_funds(tx_id,</text>
+  <text x="961.6" y="524.0" text-anchor="middle" font-size="13" fill="black">amount_cents, fee_rate * 100%)</text>
+  <path d="M1195.0 582.0 L728.2 582.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M739.2 577.0 L728.2 582.0 L739.2 587.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="961.6" y="574.0" text-anchor="middle" font-size="13" fill="black">settlement_ref</text>
+  <path d="M453.7 672.0 L122.0 672.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M133.0 667.0 L122.0 672.0 L133.0 677.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="287.8" y="648.0" text-anchor="middle" font-size="13" fill="black">respond_order_created(): order_id,</text>
+  <text x="287.8" y="664.0" text-anchor="middle" font-size="13" fill="black">settlement_ref</text>
+</g>
+<g id="layer-notes">
+  <path d="M901.2 378.0 H1136.9 L1146.9 388.0 V410.0 H901.2 Z" fill="#FFFDF6" stroke="black" stroke-width="1.2"/>
+  <path d="M1136.9 378.0 V388.0 H1146.9" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="1024.0" y="397.0" text-anchor="middle" font-size="12" fill="black">Action: audit_log(&quot;risk_checked&quot;)</text>
+</g>
+</svg>

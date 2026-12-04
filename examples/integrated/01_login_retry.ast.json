@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "source_expression": "i1 >> (loop(1, 3)[retry]: (i2 >> (opt[valid]: i3))) >> ([ok] ref SessionStart alt [not ok] raise[AuthFailed])",
+    "warnings": [],
+    "title": "Login and Retry Flow"
+  },
+  "lifelines": [
+    {
+      "id": "Client",
+      "name": "Client",
+      "order": 0,
+      "role": "actor"
+    },
+    {
+      "id": "AuthService",
+      "name": "AuthService",
+      "order": 1,
+      "role": "participant"
+    },
+    {
+      "id": "UserDB",
+      "name": "UserDB",
+      "order": 2,
+      "role": "database"
+    }
+  ],
+  "interactions": {
+    "i1": {
+      "id": "i1",
+      "guard": "",
+      "caller": "Client",
+      "nature": "call",
+      "callee": "AuthService",
+      "operation": "login",
+      "inputs": [
+        "user",
+        "pwd"
+      ],
+      "outputs": [],
+      "actions": "",
+      "label": "login(user, pwd)",
+      "label_length": 16
+    },
+    "i2": {
+      "id": "i2",
+      "guard": "",
+      "caller": "AuthService",
+      "nature": "combined",
+      "callee": "UserDB",
+      "operation": "verify",
+      "inputs": [
+        "user"
+      ],
+      "outputs": [
+        "ok"
+      ],
+      "actions": "",
+      "label": "verify(user): ok",
+      "label_length": 16
+    },
+    "i3": {
+      "id": "i3",
+      "guard": "ok",
+      "caller": "AuthService",
+      "nature": "return",
+      "callee": "Client",
+      "operation": "issueToken",
+      "inputs": [],
+      "outputs": [
+        "token"
+      ],
+      "actions": "logSuccess()",
+      "label": "[ok] issueToken(): token",
+      "label_length": 24
+    }
+  },
+  "ast": {
+    "type": "sequence",
+    "mode": "strict",
+    "operator": ">>",
+    "explicit_frame": false,
+    "children": [
+      {
+        "type": "interaction",
+        "id": "i1",
+        "resolved": true,
+        "span": {
+          "start": 0,
+          "end": 2
+        }
+      },
+      {
+        "type": "combined_fragment",
+        "kind": "loop",
+        "operands": [
+          {
+            "guard": null,
+            "body": {
+              "type": "sequence",
+              "mode": "strict",
+              "operator": ">>",
+              "explicit_frame": false,
+              "children": [
+                {
+                  "type": "interaction",
+                  "id": "i2",
+                  "resolved": true,
+                  "span": {
+                    "start": 27,
+                    "end": 29
+                  }
+                },
+                {
+                  "type": "combined_fragment",
+                  "kind": "opt",
+                  "operands": [
+                    {
+                      "guard": null,
+                      "body": {
+                        "type": "interaction",
+                        "id": "i3",
+                        "resolved": true,
+                        "span": {
+                          "start": 46,
+                          "end": 48
+                        }
+                      }
+                    }
+                  ],
+                  "span": {
+                    "start": 33,
+                    "end": 49
+                  },
+                  "guard": "valid"
+                }
+              ],
+              "span": {
+                "start": 26,
+                "end": 50
+              }
+            }
+          }
+        ],
+        "span": {
+          "start": 6,
+          "end": 51
+        },
+        "min": 1,
+        "max": 3,
+        "guard": "retry"
+      },
+      {
+        "type": "combined_fragment",
+        "kind": "alt",
+        "guard": null,
+        "operands": [
+          {
+            "guard": "ok",
+            "body": {
+              "type": "ref",
+              "target": "SessionStart",
+              "span": {
+                "start": 56,
+                "end": 77
+              }
+            }
+          },
+          {
+            "guard": "not ok",
+            "body": {
+              "type": "raise",
+              "event": "AuthFailed",
+              "span": {
+                "start": 82,
+                "end": 108
+              }
+            }
+          }
+        ],
+        "span": {
+          "start": 55,
+          "end": 109
+        }
+      }
+    ],
+    "span": {
+      "start": 0,
+      "end": 109
+    }
+  },
+  "layout_hints": {
+    "max_label_length": 24,
+    "pair_spacings": [
+      {
+        "from": "Client",
+        "to": "AuthService",
+        "max_label_length": 24
+      },
+      {
+        "from": "AuthService",
+        "to": "UserDB",
+        "max_label_length": 16
+      }
+    ],
+    "has_weak_sequencing": false,
+    "has_strict_sequencing": true,
+    "max_fragment_depth": 2
+  }
+}

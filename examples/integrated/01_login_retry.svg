@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 652.69 728" width="652.69" height="728" font-family="Arial, Helvetica, sans-serif">
+<g id="layer-background">
+  <rect x="0" y="0" width="652.69" height="728" fill="white"/>
+  <rect x="10.0" y="10.0" width="632.7" height="702.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M10.0 10.0 H201.0 V23.0 L191.0 34.0 H10.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="19.0" y="27.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">sd Login and Retry Flow</text>
+</g>
+<g id="layer-lifelines">
+  <rect x="72.0" y="48.0" width="114.0" height="40.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="129.0" y="62.0" text-anchor="middle" font-size="10.5" fill="#444">«actor»</text>
+  <text x="129.0" y="78.0" text-anchor="middle" font-size="13" fill="black" font-weight="bold">Client</text>
+  <path d="M129.0 88.0 L129.0 696.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="290.7" y="48.0" width="114.0" height="40.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="347.7" y="73.0" text-anchor="middle" font-size="13.5" fill="black" font-weight="bold">AuthService</text>
+  <path d="M347.7 88.0 L347.7 696.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="466.7" y="48.0" width="114.0" height="40.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="523.7" y="62.0" text-anchor="middle" font-size="10.5" fill="#444">«database»</text>
+  <text x="523.7" y="78.0" text-anchor="middle" font-size="13" fill="black" font-weight="bold">UserDB</text>
+  <path d="M523.7 88.0 L523.7 696.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+</g>
+<g id="layer-activations">
+  <rect x="518.7" y="224.0" width="10.0" height="54.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <rect x="342.7" y="140.0" width="10.0" height="222.0" fill="white" stroke="black" stroke-width="1.2"/>
+</g>
+<g id="layer-frames">
+  <rect x="22.0" y="164.0" width="608.7" height="298.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M22.0 164.0 H78.0 V177.0 L68.0 188.0 H22.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="31.0" y="181.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">loop</text>
+  <rect x="84.0" y="168.0" width="93.3" height="17" fill="white"/>
+  <text x="86.0" y="181.0" text-anchor="start" font-size="12.5" fill="black">(1, 3) [retry]</text>
+  <rect x="34.0" y="298.0" width="584.7" height="140.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M34.0 298.0 H86.0 V311.0 L76.0 322.0 H34.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="43.0" y="315.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">opt</text>
+  <rect x="92.0" y="302.0" width="48.6" height="17" fill="white"/>
+  <text x="94.0" y="315.0" text-anchor="start" font-size="12.5" fill="black">[valid]</text>
+  <rect x="22.0" y="476.0" width="608.7" height="186.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M22.0 476.0 H74.0 V489.0 L64.0 500.0 H22.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="31.0" y="493.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">alt</text>
+  <rect x="80.0" y="480.0" width="32.6" height="17" fill="white"/>
+  <text x="82.0" y="493.0" text-anchor="start" font-size="12.5" fill="black">[ok]</text>
+  <path d="M22.0 580.0 L630.7 580.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <rect x="31.0" y="583.0" width="60.5" height="17" fill="white"/>
+  <text x="34.0" y="596.0" text-anchor="start" font-size="12.5" fill="black">[not ok]</text>
+</g>
+<g id="layer-refs">
+  <rect x="34.0" y="510.0" width="584.7" height="50.0" fill="white" stroke="black" stroke-width="1.2"/>
+  <path d="M34.0 510.0 H86.0 V523.0 L76.0 534.0 H34.0 Z" fill="white" stroke="black" stroke-width="1.2"/>
+  <text x="43.0" y="527.0" text-anchor="start" font-size="13" fill="black" font-weight="bold">ref</text>
+  <text x="326.3" y="553.0" text-anchor="middle" font-size="13.5" fill="black" font-weight="bold">SessionStart</text>
+</g>
+<g id="layer-gates">
+</g>
+<g id="layer-messages">
+  <path d="M134.0 140.0 L342.7 140.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M331.7 135.0 L342.7 140.0 L331.7 145.0 Z" fill="black" stroke="black" stroke-width="1.2"/>
+  <text x="238.3" y="132.0" text-anchor="middle" font-size="13" fill="black">login(user, pwd)</text>
+  <path d="M352.7 224.0 L518.7 224.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <path d="M507.7 219.0 L518.7 224.0 L507.7 229.0 Z" fill="black" stroke="black" stroke-width="1.2"/>
+  <text x="435.7" y="216.0" text-anchor="middle" font-size="13" fill="black">verify(user)</text>
+  <path d="M518.7 274.0 L352.7 274.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M363.7 269.0 L352.7 274.0 L363.7 279.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="435.7" y="266.0" text-anchor="middle" font-size="13" fill="black">ok</text>
+  <path d="M342.7 358.0 L134.0 358.0" fill="none" stroke="black" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <path d="M145.0 353.0 L134.0 358.0 L145.0 363.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="238.3" y="350.0" text-anchor="middle" font-size="13" fill="black">[ok] issueToken(): token</text>
+</g>
+<g id="layer-notes">
+  <path d="M268.6 382.0 H416.8 L426.8 392.0 V414.0 H268.6 Z" fill="#FFFDF6" stroke="black" stroke-width="1.2"/>
+  <path d="M416.8 382.0 V392.0 H426.8" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="347.7" y="401.0" text-anchor="middle" font-size="12" fill="black">Action: logSuccess()</text>
+  <path d="M256.6 606.0 H386.0 L396.0 616.0 V638.0 H256.6 Z" fill="#FFFDF6" stroke="black" stroke-width="1.2"/>
+  <path d="M386.0 606.0 V616.0 H396.0" fill="none" stroke="black" stroke-width="1.2"/>
+  <text x="326.3" y="625.0" text-anchor="middle" font-size="12" fill="black">raise[AuthFailed]</text>
+</g>
+</svg>

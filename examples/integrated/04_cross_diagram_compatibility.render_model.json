@@ -1,0 +1,431 @@
+{
+  "render_model_version": "1.0",
+  "source_schema_version": "1.0",
+  "title": "Cross-Diagram Compatibility (SMD & AD Attributes)",
+  "canvas": {
+    "width": 974.12,
+    "height": 1098.0,
+    "header_top_y": 48.0,
+    "header_box_height": 40.0,
+    "lifeline_start_y": 88.0,
+    "lifeline_end_y": 1066.0
+  },
+  "sd_frame": {
+    "id": "sd",
+    "x": 10.0,
+    "y": 10.0,
+    "width": 954.12,
+    "height": 1072.0,
+    "label": "sd Cross-Diagram Compatibility (SMD & AD Attributes)"
+  },
+  "lifelines": [
+    {
+      "id": "Customer",
+      "name": "Customer",
+      "role": "actor",
+      "order": 0,
+      "center_x": 117.0,
+      "box_width": 114.0,
+      "box_left_x": 60.0
+    },
+    {
+      "id": "Portal",
+      "name": "Portal",
+      "role": "boundary",
+      "order": 1,
+      "center_x": 458.87,
+      "box_width": 114.0,
+      "box_left_x": 401.87
+    },
+    {
+      "id": "Worker",
+      "name": "Worker",
+      "role": "control",
+      "order": 2,
+      "center_x": 681.12,
+      "box_width": 114.0,
+      "box_left_x": 624.12
+    },
+    {
+      "id": "Ledger",
+      "name": "Ledger",
+      "role": "database",
+      "order": 3,
+      "center_x": 857.12,
+      "box_width": 114.0,
+      "box_left_x": 800.12
+    }
+  ],
+  "messages": [
+    {
+      "occurrence_id": "occ_1",
+      "interaction_id": "i1",
+      "order": 1,
+      "from": "Customer",
+      "to": "Portal",
+      "type": "sync",
+      "label": "requestTransfer(amount)",
+      "label_lines": [
+        "requestTransfer(amount)"
+      ],
+      "guard": "",
+      "operation": "requestTransfer",
+      "inputs": [
+        "amount"
+      ],
+      "outputs": [],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 232.0
+    },
+    {
+      "occurrence_id": "occ_2",
+      "interaction_id": "i2",
+      "order": 2,
+      "from": "Portal",
+      "to": "Worker",
+      "type": "sync",
+      "label": "checkCompliance(amount)",
+      "label_lines": [
+        "checkCompliance(amount)"
+      ],
+      "guard": "",
+      "operation": "checkCompliance",
+      "inputs": [
+        "amount"
+      ],
+      "outputs": [],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 408.0
+    },
+    {
+      "occurrence_id": "occ_3",
+      "interaction_id": "i2",
+      "order": 3,
+      "from": "Worker",
+      "to": "Portal",
+      "type": "reply",
+      "label": "passed",
+      "label_lines": [
+        "passed"
+      ],
+      "guard": "",
+      "operation": "checkCompliance",
+      "inputs": [],
+      "outputs": [
+        "passed"
+      ],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 458.0
+    },
+    {
+      "occurrence_id": "occ_4",
+      "interaction_id": "i3",
+      "order": 4,
+      "from": "Portal",
+      "to": "Ledger",
+      "type": "sync",
+      "label": "checkBalance(amount)",
+      "label_lines": [
+        "checkBalance(amount)"
+      ],
+      "guard": "",
+      "operation": "checkBalance",
+      "inputs": [
+        "amount"
+      ],
+      "outputs": [],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 528.0
+    },
+    {
+      "occurrence_id": "occ_5",
+      "interaction_id": "i3",
+      "order": 5,
+      "from": "Ledger",
+      "to": "Portal",
+      "type": "reply",
+      "label": "sufficient",
+      "label_lines": [
+        "sufficient"
+      ],
+      "guard": "",
+      "operation": "checkBalance",
+      "inputs": [],
+      "outputs": [
+        "sufficient"
+      ],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 578.0
+    },
+    {
+      "occurrence_id": "occ_6",
+      "interaction_id": "i4",
+      "order": 6,
+      "from": "Portal",
+      "to": "Customer",
+      "type": "reply",
+      "label": "[passed && sufficient] confirmTransfer(): txHash",
+      "label_lines": [
+        "[passed && sufficient] confirmTransfer():",
+        "txHash"
+      ],
+      "guard": "passed && sufficient",
+      "operation": "confirmTransfer",
+      "inputs": [],
+      "outputs": [
+        "txHash"
+      ],
+      "actions": "",
+      "is_self": false,
+      "side": null,
+      "gate_id": null,
+      "y": 840.0
+    }
+  ],
+  "activations": [
+    {
+      "lifeline_id": "Worker",
+      "depth": 0,
+      "start_y": 408.0,
+      "end_y": 462.0
+    },
+    {
+      "lifeline_id": "Ledger",
+      "depth": 0,
+      "start_y": 528.0,
+      "end_y": 582.0
+    },
+    {
+      "lifeline_id": "Portal",
+      "depth": 0,
+      "start_y": 232.0,
+      "end_y": 1046.0
+    }
+  ],
+  "frames": [
+    {
+      "id": "frame_1_par",
+      "parent_id": null,
+      "operator": "par",
+      "header": "",
+      "depth": 0,
+      "style_kind": "default",
+      "x": 22.0,
+      "y": 348.0,
+      "width": 930.12,
+      "height": 264.0,
+      "dividers": [
+        {
+          "y": 486.0,
+          "label": ""
+        }
+      ],
+      "covered_lifelines": [
+        "Customer",
+        "Portal",
+        "Worker",
+        "Ledger"
+      ]
+    },
+    {
+      "id": "frame_2_alt",
+      "parent_id": null,
+      "operator": "alt",
+      "header": "",
+      "depth": 0,
+      "style_kind": "default",
+      "x": 22.0,
+      "y": 764.0,
+      "width": 930.12,
+      "height": 176.0,
+      "dividers": [
+        {
+          "y": 868.0,
+          "label": ""
+        }
+      ],
+      "covered_lifelines": [
+        "Customer",
+        "Portal",
+        "Worker",
+        "Ledger"
+      ]
+    }
+  ],
+  "refs": [],
+  "notes": [
+    {
+      "kind": "pseudo",
+      "anchor_id": null,
+      "lines": [
+        "pseudo(initial)"
+      ],
+      "y": 114.0,
+      "height": 32.0
+    },
+    {
+      "kind": "annotation",
+      "anchor_id": null,
+      "lines": [
+        "defer(cancel), invariant(balance >= 0)"
+      ],
+      "y": 160.0,
+      "height": 32.0
+    },
+    {
+      "kind": "annotation",
+      "anchor_id": null,
+      "lines": [
+        "swimlanes(FrontOffice, BackOffice), inlane(BackOffice)"
+      ],
+      "y": 256.0,
+      "height": 32.0
+    },
+    {
+      "kind": "annotation",
+      "anchor_id": null,
+      "lines": [
+        "fork"
+      ],
+      "y": 302.0,
+      "height": 32.0
+    },
+    {
+      "kind": "annotation",
+      "anchor_id": null,
+      "lines": [
+        "join"
+      ],
+      "y": 626.0,
+      "height": 32.0
+    },
+    {
+      "kind": "pseudo",
+      "anchor_id": null,
+      "lines": [
+        "pseudo(choice, retry < 3)"
+      ],
+      "y": 672.0,
+      "height": 32.0
+    },
+    {
+      "kind": "annotation",
+      "anchor_id": null,
+      "lines": [
+        "interrupt(timeout), catch(TimeoutError)"
+      ],
+      "y": 718.0,
+      "height": 32.0
+    },
+    {
+      "kind": "terminal",
+      "anchor_id": null,
+      "lines": [
+        "continue C"
+      ],
+      "y": 884.0,
+      "height": 32.0
+    },
+    {
+      "kind": "annotation",
+      "anchor_id": null,
+      "lines": [
+        "activityFinal"
+      ],
+      "y": 954.0,
+      "height": 32.0
+    },
+    {
+      "kind": "terminal",
+      "anchor_id": null,
+      "lines": [
+        "continue ©"
+      ],
+      "y": 1000.0,
+      "height": 32.0
+    }
+  ],
+  "gates": [],
+  "warnings": [
+    {
+      "code": "DEGRADED_CROSS_DIAGRAM_ATTRIB",
+      "message": "Cross-diagram construct 'pseudo(initial)' preserved as pseudo node.",
+      "span": {
+        "start": 0,
+        "end": 15
+      }
+    },
+    {
+      "code": "DEGRADED_CROSS_DIAGRAM_ATTRIB",
+      "message": "Cross-diagram attribute(s) defer, invariant preserved in annotated AST node for graceful sequence diagram rendering.",
+      "span": {
+        "start": 19,
+        "end": 65
+      }
+    },
+    {
+      "code": "DEGRADED_CROSS_DIAGRAM_ATTRIB",
+      "message": "Cross-diagram attribute(s) fork preserved in annotated AST node for graceful sequence diagram rendering.",
+      "span": {
+        "start": 129,
+        "end": 150
+      }
+    },
+    {
+      "code": "DEGRADED_CROSS_DIAGRAM_ATTRIB",
+      "message": "Cross-diagram construct 'pseudo(choice, retry < 3)' preserved as pseudo node.",
+      "span": {
+        "start": 163,
+        "end": 188
+      }
+    },
+    {
+      "code": "DEGRADED_CROSS_DIAGRAM_ATTRIB",
+      "message": "Cross-diagram attribute(s) join preserved in annotated AST node for graceful sequence diagram rendering.",
+      "span": {
+        "start": 154,
+        "end": 189
+      }
+    },
+    {
+      "code": "DEGRADED_CROSS_DIAGRAM_ATTRIB",
+      "message": "Cross-diagram attribute(s) swimlanes, inlane preserved in annotated AST node for graceful sequence diagram rendering.",
+      "span": {
+        "start": 69,
+        "end": 191
+      }
+    },
+    {
+      "code": "DEGRADED_CROSS_DIAGRAM_ATTRIB",
+      "message": "Cross-diagram attribute(s) interrupt, catch preserved in annotated AST node for graceful sequence diagram rendering.",
+      "span": {
+        "start": 195,
+        "end": 250
+      }
+    },
+    {
+      "code": "DEGRADED_CROSS_DIAGRAM_ATTRIB",
+      "message": "Cross-diagram attribute(s) activityFinal preserved in annotated AST node for graceful sequence diagram rendering.",
+      "span": {
+        "start": 254,
+        "end": 274
+      }
+    }
+  ],
+  "diagnostics": []
+}

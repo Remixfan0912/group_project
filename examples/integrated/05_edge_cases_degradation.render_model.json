@@ -1,0 +1,258 @@
+{
+  "render_model_version": "1.0",
+  "source_schema_version": "1.0",
+  "title": "Edge Cases & Graceful Degradation",
+  "canvas": {
+    "width": 460.0,
+    "height": 770.0,
+    "header_top_y": 48.0,
+    "header_box_height": 40.0,
+    "lifeline_start_y": 88.0,
+    "lifeline_end_y": 738.0
+  },
+  "sd_frame": {
+    "id": "sd",
+    "x": 10.0,
+    "y": 10.0,
+    "width": 440.0,
+    "height": 744.0,
+    "label": "sd Edge Cases & Graceful Degradation"
+  },
+  "lifelines": [
+    {
+      "id": "Worker",
+      "name": "Worker",
+      "role": "control",
+      "order": 0,
+      "center_x": 165.39,
+      "box_width": 114.0,
+      "box_left_x": 108.39
+    }
+  ],
+  "messages": [
+    {
+      "occurrence_id": "occ_1",
+      "interaction_id": "i1",
+      "order": 1,
+      "from": "Worker",
+      "to": "Worker",
+      "type": "sync",
+      "label": "selfInit()",
+      "label_lines": [
+        "selfInit()"
+      ],
+      "guard": "",
+      "operation": "selfInit",
+      "inputs": [],
+      "outputs": [],
+      "actions": "",
+      "is_self": true,
+      "side": null,
+      "gate_id": null,
+      "y": 140.0
+    },
+    {
+      "occurrence_id": "occ_2",
+      "interaction_id": "i2",
+      "order": 2,
+      "from": "Worker",
+      "to": "Worker",
+      "type": "reply",
+      "label": "initDone(): ready",
+      "label_lines": [
+        "initDone(): ready"
+      ],
+      "guard": "",
+      "operation": "initDone",
+      "inputs": [],
+      "outputs": [
+        "ready"
+      ],
+      "actions": "",
+      "is_self": true,
+      "side": null,
+      "gate_id": null,
+      "y": 204.0
+    },
+    {
+      "occurrence_id": "occ_3",
+      "interaction_id": "i3",
+      "order": 3,
+      "from": "Worker",
+      "to": "Worker",
+      "type": "sync",
+      "label": "call",
+      "label_lines": [
+        "call"
+      ],
+      "guard": "",
+      "operation": "",
+      "inputs": [],
+      "outputs": [],
+      "actions": "",
+      "is_self": true,
+      "side": null,
+      "gate_id": null,
+      "y": 336.0
+    },
+    {
+      "occurrence_id": "occ_4",
+      "interaction_id": "i3",
+      "order": 4,
+      "from": "Worker",
+      "to": "Worker",
+      "type": "reply",
+      "label": "tick_ok",
+      "label_lines": [
+        "tick_ok"
+      ],
+      "guard": "",
+      "operation": "",
+      "inputs": [],
+      "outputs": [
+        "tick_ok"
+      ],
+      "actions": "",
+      "is_self": true,
+      "side": null,
+      "gate_id": null,
+      "y": 400.0
+    },
+    {
+      "occurrence_id": "occ_5",
+      "interaction_id": "i4",
+      "order": 5,
+      "from": "Worker",
+      "to": "Worker",
+      "type": "sync",
+      "label": "shutdown()",
+      "label_lines": [
+        "shutdown()"
+      ],
+      "guard": "",
+      "operation": "shutdown",
+      "inputs": [],
+      "outputs": [],
+      "actions": "",
+      "is_self": true,
+      "side": null,
+      "gate_id": null,
+      "y": 616.0
+    },
+    {
+      "occurrence_id": "occ_6",
+      "interaction_id": "i4",
+      "order": 6,
+      "from": "Worker",
+      "to": "Worker",
+      "type": "reply",
+      "label": "return",
+      "label_lines": [
+        "return"
+      ],
+      "guard": "",
+      "operation": "shutdown",
+      "inputs": [],
+      "outputs": [],
+      "actions": "",
+      "is_self": true,
+      "side": null,
+      "gate_id": null,
+      "y": 680.0
+    }
+  ],
+  "activations": [
+    {
+      "lifeline_id": "Worker",
+      "depth": 0,
+      "start_y": 140.0,
+      "end_y": 208.0
+    },
+    {
+      "lifeline_id": "Worker",
+      "depth": 0,
+      "start_y": 336.0,
+      "end_y": 404.0
+    },
+    {
+      "lifeline_id": "Worker",
+      "depth": 0,
+      "start_y": 616.0,
+      "end_y": 684.0
+    }
+  ],
+  "frames": [
+    {
+      "id": "frame_1_loop",
+      "parent_id": null,
+      "operator": "loop",
+      "header": "(0, *)",
+      "depth": 0,
+      "style_kind": "default",
+      "x": 22.0,
+      "y": 242.0,
+      "width": 416.0,
+      "height": 230.0,
+      "dividers": [],
+      "covered_lifelines": [
+        "Worker"
+      ]
+    },
+    {
+      "id": "frame_2_opt",
+      "parent_id": "frame_1_loop",
+      "operator": "opt",
+      "header": "",
+      "depth": 1,
+      "style_kind": "default",
+      "x": 34.0,
+      "y": 276.0,
+      "width": 392.0,
+      "height": 172.0,
+      "dividers": [],
+      "covered_lifelines": [
+        "Worker"
+      ]
+    },
+    {
+      "id": "frame_3_loop",
+      "parent_id": null,
+      "operator": "loop",
+      "header": "",
+      "depth": 0,
+      "style_kind": "default",
+      "x": 22.0,
+      "y": 486.0,
+      "width": 416.0,
+      "height": 90.0,
+      "dividers": [],
+      "covered_lifelines": [
+        "Worker"
+      ]
+    }
+  ],
+  "refs": [],
+  "notes": [
+    {
+      "kind": "warning",
+      "anchor_id": null,
+      "lines": [
+        "Unresolved interaction: missing_step"
+      ],
+      "y": 520.0,
+      "height": 32.0
+    }
+  ],
+  "gates": [],
+  "warnings": [
+    {
+      "code": "UNRESOLVED_INTERACTION",
+      "message": "Interaction 'missing_step' was not found in the GIT table.",
+      "span": {
+        "start": 49,
+        "end": 61
+      }
+    }
+  ],
+  "diagnostics": []
+}

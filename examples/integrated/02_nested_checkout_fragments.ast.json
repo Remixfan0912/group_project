@@ -1,0 +1,494 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "source_expression": "(strict: i1 >> (assert[total > 0]: ((i2 par i3) >> (break[out_of_stock]: (i4 >> 0)) >> (critical: (consider[i5, i6]: (i5 >> (neg: i5) >> i6)))))) >> (seq: (ignore[i7]: (i7 seq i8))) >> ◉",
+    "warnings": [],
+    "title": "Nested E-Commerce Checkout (All Combined Fragments & Strict/Seq)"
+  },
+  "lifelines": [
+    {
+      "id": "Shopper",
+      "name": "Shopper",
+      "order": 0,
+      "role": "actor"
+    },
+    {
+      "id": "CheckoutAPI",
+      "name": "CheckoutAPI",
+      "order": 1,
+      "role": "boundary"
+    },
+    {
+      "id": "LedgerDB",
+      "name": "LedgerDB",
+      "order": 2,
+      "role": "database"
+    },
+    {
+      "id": "Inventory",
+      "name": "Inventory",
+      "order": 3,
+      "role": "control"
+    },
+    {
+      "id": "PaymentGW",
+      "name": "PaymentGW",
+      "order": 4,
+      "role": "entity"
+    },
+    {
+      "id": "Notifier",
+      "name": "Notifier",
+      "order": 5,
+      "role": "participant"
+    }
+  ],
+  "interactions": {
+    "i1": {
+      "id": "i1",
+      "guard": "",
+      "caller": "Shopper",
+      "nature": "call",
+      "callee": "CheckoutAPI",
+      "operation": "submitOrder",
+      "inputs": [
+        "cartId",
+        "total"
+      ],
+      "outputs": [],
+      "actions": "",
+      "label": "submitOrder(cartId, total)",
+      "label_length": 26
+    },
+    "i2": {
+      "id": "i2",
+      "guard": "",
+      "caller": "CheckoutAPI",
+      "nature": "combined",
+      "callee": "Inventory",
+      "operation": "reserveStock",
+      "inputs": [
+        "cartId"
+      ],
+      "outputs": [
+        "reserved"
+      ],
+      "actions": "",
+      "label": "reserveStock(cartId): reserved",
+      "label_length": 30
+    },
+    "i3": {
+      "id": "i3",
+      "guard": "",
+      "caller": "CheckoutAPI",
+      "nature": "combined",
+      "callee": "PaymentGW",
+      "operation": "preAuth",
+      "inputs": [
+        "total"
+      ],
+      "outputs": [
+        "authCode"
+      ],
+      "actions": "",
+      "label": "preAuth(total): authCode",
+      "label_length": 24
+    },
+    "i4": {
+      "id": "i4",
+      "guard": "!reserved",
+      "caller": "CheckoutAPI",
+      "nature": "return",
+      "callee": "Shopper",
+      "operation": "rejectOrder",
+      "inputs": [],
+      "outputs": [
+        "OUT_OF_STOCK"
+      ],
+      "actions": "releaseHold()",
+      "label": "[!reserved] rejectOrder(): OUT_OF_STOCK",
+      "label_length": 39
+    },
+    "i5": {
+      "id": "i5",
+      "guard": "",
+      "caller": "CheckoutAPI",
+      "nature": "call",
+      "callee": "LedgerDB",
+      "operation": "debitAccount",
+      "inputs": [
+        "authCode",
+        "total"
+      ],
+      "outputs": [],
+      "actions": "lockRow()",
+      "label": "debitAccount(authCode, total)",
+      "label_length": 29
+    },
+    "i6": {
+      "id": "i6",
+      "guard": "committed",
+      "caller": "LedgerDB",
+      "nature": "return",
+      "callee": "CheckoutAPI",
+      "operation": "confirmDebit",
+      "inputs": [],
+      "outputs": [
+        "receiptId"
+      ],
+      "actions": "unlockRow()",
+      "label": "[committed] confirmDebit(): receiptId",
+      "label_length": 37
+    },
+    "i7": {
+      "id": "i7",
+      "guard": "",
+      "caller": "CheckoutAPI",
+      "nature": "combined",
+      "callee": "Notifier",
+      "operation": "sendHeartbeat",
+      "inputs": [],
+      "outputs": [
+        "pong"
+      ],
+      "actions": "",
+      "label": "sendHeartbeat(): pong",
+      "label_length": 21
+    },
+    "i8": {
+      "id": "i8",
+      "guard": "",
+      "caller": "CheckoutAPI",
+      "nature": "return",
+      "callee": "Shopper",
+      "operation": "orderConfirmed",
+      "inputs": [],
+      "outputs": [
+        "receiptId"
+      ],
+      "actions": "",
+      "label": "orderConfirmed(): receiptId",
+      "label_length": 27
+    }
+  },
+  "ast": {
+    "type": "sequence",
+    "mode": "strict",
+    "operator": ">>",
+    "explicit_frame": false,
+    "children": [
+      {
+        "type": "sequence",
+        "mode": "strict",
+        "operator": "strict",
+        "explicit_frame": true,
+        "children": [
+          {
+            "type": "interaction",
+            "id": "i1",
+            "resolved": true,
+            "span": {
+              "start": 9,
+              "end": 11
+            }
+          },
+          {
+            "type": "combined_fragment",
+            "kind": "assert",
+            "operands": [
+              {
+                "guard": null,
+                "body": {
+                  "type": "sequence",
+                  "mode": "strict",
+                  "operator": ">>",
+                  "explicit_frame": false,
+                  "children": [
+                    {
+                      "type": "combined_fragment",
+                      "kind": "par",
+                      "guard": null,
+                      "operands": [
+                        {
+                          "guard": null,
+                          "body": {
+                            "type": "interaction",
+                            "id": "i2",
+                            "resolved": true,
+                            "span": {
+                              "start": 37,
+                              "end": 39
+                            }
+                          }
+                        },
+                        {
+                          "guard": null,
+                          "body": {
+                            "type": "interaction",
+                            "id": "i3",
+                            "resolved": true,
+                            "span": {
+                              "start": 44,
+                              "end": 46
+                            }
+                          }
+                        }
+                      ],
+                      "span": {
+                        "start": 36,
+                        "end": 47
+                      }
+                    },
+                    {
+                      "type": "combined_fragment",
+                      "kind": "break",
+                      "operands": [
+                        {
+                          "guard": null,
+                          "body": {
+                            "type": "sequence",
+                            "mode": "strict",
+                            "operator": ">>",
+                            "explicit_frame": false,
+                            "children": [
+                              {
+                                "type": "interaction",
+                                "id": "i4",
+                                "resolved": true,
+                                "span": {
+                                  "start": 74,
+                                  "end": 76
+                                }
+                              },
+                              {
+                                "type": "terminal",
+                                "kind": "stop",
+                                "symbol": "0",
+                                "span": {
+                                  "start": 80,
+                                  "end": 81
+                                }
+                              }
+                            ],
+                            "span": {
+                              "start": 73,
+                              "end": 82
+                            }
+                          }
+                        }
+                      ],
+                      "span": {
+                        "start": 51,
+                        "end": 83
+                      },
+                      "guard": "out_of_stock"
+                    },
+                    {
+                      "type": "combined_fragment",
+                      "kind": "critical",
+                      "operands": [
+                        {
+                          "guard": null,
+                          "body": {
+                            "type": "combined_fragment",
+                            "kind": "consider",
+                            "operands": [
+                              {
+                                "guard": null,
+                                "body": {
+                                  "type": "sequence",
+                                  "mode": "strict",
+                                  "operator": ">>",
+                                  "explicit_frame": false,
+                                  "children": [
+                                    {
+                                      "type": "interaction",
+                                      "id": "i5",
+                                      "resolved": true,
+                                      "span": {
+                                        "start": 118,
+                                        "end": 120
+                                      }
+                                    },
+                                    {
+                                      "type": "combined_fragment",
+                                      "kind": "neg",
+                                      "operands": [
+                                        {
+                                          "guard": null,
+                                          "body": {
+                                            "type": "interaction",
+                                            "id": "i5",
+                                            "resolved": true,
+                                            "span": {
+                                              "start": 130,
+                                              "end": 132
+                                            }
+                                          }
+                                        }
+                                      ],
+                                      "span": {
+                                        "start": 124,
+                                        "end": 133
+                                      }
+                                    },
+                                    {
+                                      "type": "interaction",
+                                      "id": "i6",
+                                      "resolved": true,
+                                      "span": {
+                                        "start": 137,
+                                        "end": 139
+                                      }
+                                    }
+                                  ],
+                                  "span": {
+                                    "start": 117,
+                                    "end": 140
+                                  }
+                                }
+                              }
+                            ],
+                            "span": {
+                              "start": 98,
+                              "end": 141
+                            },
+                            "items": [
+                              "i5",
+                              "i6"
+                            ]
+                          }
+                        }
+                      ],
+                      "span": {
+                        "start": 87,
+                        "end": 142
+                      }
+                    }
+                  ],
+                  "span": {
+                    "start": 35,
+                    "end": 143
+                  }
+                }
+              }
+            ],
+            "span": {
+              "start": 15,
+              "end": 144
+            },
+            "guard": "total > 0"
+          }
+        ],
+        "span": {
+          "start": 0,
+          "end": 145
+        }
+      },
+      {
+        "type": "sequence",
+        "mode": "weak",
+        "operator": "seq",
+        "explicit_frame": true,
+        "children": [
+          {
+            "type": "combined_fragment",
+            "kind": "ignore",
+            "operands": [
+              {
+                "guard": null,
+                "body": {
+                  "type": "sequence",
+                  "mode": "weak",
+                  "operator": "seq",
+                  "explicit_frame": false,
+                  "children": [
+                    {
+                      "type": "interaction",
+                      "id": "i7",
+                      "resolved": true,
+                      "span": {
+                        "start": 169,
+                        "end": 171
+                      }
+                    },
+                    {
+                      "type": "interaction",
+                      "id": "i8",
+                      "resolved": true,
+                      "span": {
+                        "start": 176,
+                        "end": 178
+                      }
+                    }
+                  ],
+                  "span": {
+                    "start": 168,
+                    "end": 179
+                  }
+                }
+              }
+            ],
+            "span": {
+              "start": 155,
+              "end": 180
+            },
+            "items": [
+              "i7"
+            ]
+          }
+        ],
+        "span": {
+          "start": 149,
+          "end": 181
+        }
+      },
+      {
+        "type": "terminal",
+        "kind": "final",
+        "symbol": "◉",
+        "span": {
+          "start": 185,
+          "end": 186
+        }
+      }
+    ],
+    "span": {
+      "start": 0,
+      "end": 186
+    }
+  },
+  "layout_hints": {
+    "max_label_length": 39,
+    "pair_spacings": [
+      {
+        "from": "Shopper",
+        "to": "CheckoutAPI",
+        "max_label_length": 39
+      },
+      {
+        "from": "CheckoutAPI",
+        "to": "LedgerDB",
+        "max_label_length": 37
+      },
+      {
+        "from": "CheckoutAPI",
+        "to": "Inventory",
+        "max_label_length": 30
+      },
+      {
+        "from": "CheckoutAPI",
+        "to": "PaymentGW",
+        "max_label_length": 24
+      },
+      {
+        "from": "CheckoutAPI",
+        "to": "Notifier",
+        "max_label_length": 21
+      }
+    ],
+    "has_weak_sequencing": true,
+    "has_strict_sequencing": true,
+    "max_fragment_depth": 5
+  }
+}

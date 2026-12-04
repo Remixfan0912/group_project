@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "source_expression": "i1 . i2 strict (loop(0, *): (opt: i3)) >> (loop: missing_step) >> i4",
+    "warnings": [
+      {
+        "code": "UNRESOLVED_INTERACTION",
+        "message": "Interaction 'missing_step' was not found in the GIT table.",
+        "span": {
+          "start": 49,
+          "end": 61
+        }
+      }
+    ],
+    "title": "Edge Cases & Graceful Degradation"
+  },
+  "lifelines": [
+    {
+      "id": "Worker",
+      "name": "Worker",
+      "order": 0,
+      "role": "control"
+    }
+  ],
+  "interactions": {
+    "i1": {
+      "id": "i1",
+      "guard": "",
+      "caller": "Worker",
+      "nature": "call",
+      "callee": "Worker",
+      "operation": "selfInit",
+      "inputs": [],
+      "outputs": [],
+      "actions": "",
+      "label": "selfInit()",
+      "label_length": 10
+    },
+    "i2": {
+      "id": "i2",
+      "guard": "",
+      "caller": "Worker",
+      "nature": "return",
+      "callee": "Worker",
+      "operation": "initDone",
+      "inputs": [],
+      "outputs": [
+        "ready"
+      ],
+      "actions": "",
+      "label": "initDone(): ready",
+      "label_length": 17
+    },
+    "i3": {
+      "id": "i3",
+      "guard": "",
+      "caller": "Worker",
+      "nature": "combined",
+      "callee": "Worker",
+      "operation": "",
+      "inputs": [],
+      "outputs": [
+        "tick_ok"
+      ],
+      "actions": "",
+      "label": "tick_ok",
+      "label_length": 7
+    },
+    "i4": {
+      "id": "i4",
+      "guard": "",
+      "caller": "Worker",
+      "nature": "combined",
+      "callee": "Worker",
+      "operation": "shutdown",
+      "inputs": [],
+      "outputs": [],
+      "actions": "",
+      "label": "shutdown()",
+      "label_length": 10
+    }
+  },
+  "ast": {
+    "type": "sequence",
+    "mode": "strict",
+    "operator": ">>",
+    "explicit_frame": false,
+    "children": [
+      {
+        "type": "sequence",
+        "mode": "strict",
+        "operator": "strict",
+        "explicit_frame": false,
+        "children": [
+          {
+            "type": "sequence",
+            "mode": "strict",
+            "operator": ".",
+            "explicit_frame": false,
+            "children": [
+              {
+                "type": "interaction",
+                "id": "i1",
+                "resolved": true,
+                "span": {
+                  "start": 0,
+                  "end": 2
+                }
+              },
+              {
+                "type": "interaction",
+                "id": "i2",
+                "resolved": true,
+                "span": {
+                  "start": 5,
+                  "end": 7
+                }
+              }
+            ],
+            "span": {
+              "start": 0,
+              "end": 7
+            }
+          },
+          {
+            "type": "combined_fragment",
+            "kind": "loop",
+            "operands": [
+              {
+                "guard": null,
+                "body": {
+                  "type": "combined_fragment",
+                  "kind": "opt",
+                  "operands": [
+                    {
+                      "guard": null,
+                      "body": {
+                        "type": "interaction",
+                        "id": "i3",
+                        "resolved": true,
+                        "span": {
+                          "start": 34,
+                          "end": 36
+                        }
+                      }
+                    }
+                  ],
+                  "span": {
+                    "start": 28,
+                    "end": 37
+                  },
+                  "guard": null
+                }
+              }
+            ],
+            "span": {
+              "start": 15,
+              "end": 38
+            },
+            "min": 0,
+            "max": "*",
+            "guard": null
+          }
+        ],
+        "span": {
+          "start": 0,
+          "end": 38
+        }
+      },
+      {
+        "type": "combined_fragment",
+        "kind": "loop",
+        "operands": [
+          {
+            "guard": null,
+            "body": {
+              "type": "interaction",
+              "id": "missing_step",
+              "resolved": false,
+              "span": {
+                "start": 49,
+                "end": 61
+              }
+            }
+          }
+        ],
+        "span": {
+          "start": 42,
+          "end": 62
+        },
+        "min": null,
+        "max": null,
+        "guard": null
+      },
+      {
+        "type": "interaction",
+        "id": "i4",
+        "resolved": true,
+        "span": {
+          "start": 66,
+          "end": 68
+        }
+      }
+    ],
+    "span": {
+      "start": 0,
+      "end": 68
+    }
+  },
+  "layout_hints": {
+    "max_label_length": 17,
+    "pair_spacings": [
+      {
+        "from": "Worker",
+        "to": "Worker",
+        "max_label_length": 17
+      }
+    ],
+    "has_weak_sequencing": false,
+    "has_strict_sequencing": true,
+    "max_fragment_depth": 2
+  }
+}

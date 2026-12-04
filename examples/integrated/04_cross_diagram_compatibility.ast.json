@@ -1,0 +1,442 @@
+{
+  "schema_version": "1.0",
+  "metadata": {
+    "source_expression": "pseudo(initial) >> ([defer(cancel), invariant(balance >= 0)]: i1) >> ([swimlanes(FrontOffice, BackOffice), inlane(BackOffice)]: (([fork]: (i2 par i3)) >> ([join]: pseudo(choice, retry < 3)))) >> ([interrupt(timeout), catch(TimeoutError)]: (i4 alt C)) >> ([activityFinal]: ©)",
+    "warnings": [
+      {
+        "code": "DEGRADED_CROSS_DIAGRAM_ATTRIB",
+        "message": "Cross-diagram construct 'pseudo(initial)' preserved as pseudo node.",
+        "span": {
+          "start": 0,
+          "end": 15
+        }
+      },
+      {
+        "code": "DEGRADED_CROSS_DIAGRAM_ATTRIB",
+        "message": "Cross-diagram attribute(s) defer, invariant preserved in annotated AST node for graceful sequence diagram rendering.",
+        "span": {
+          "start": 19,
+          "end": 65
+        }
+      },
+      {
+        "code": "DEGRADED_CROSS_DIAGRAM_ATTRIB",
+        "message": "Cross-diagram attribute(s) fork preserved in annotated AST node for graceful sequence diagram rendering.",
+        "span": {
+          "start": 129,
+          "end": 150
+        }
+      },
+      {
+        "code": "DEGRADED_CROSS_DIAGRAM_ATTRIB",
+        "message": "Cross-diagram construct 'pseudo(choice, retry < 3)' preserved as pseudo node.",
+        "span": {
+          "start": 163,
+          "end": 188
+        }
+      },
+      {
+        "code": "DEGRADED_CROSS_DIAGRAM_ATTRIB",
+        "message": "Cross-diagram attribute(s) join preserved in annotated AST node for graceful sequence diagram rendering.",
+        "span": {
+          "start": 154,
+          "end": 189
+        }
+      },
+      {
+        "code": "DEGRADED_CROSS_DIAGRAM_ATTRIB",
+        "message": "Cross-diagram attribute(s) swimlanes, inlane preserved in annotated AST node for graceful sequence diagram rendering.",
+        "span": {
+          "start": 69,
+          "end": 191
+        }
+      },
+      {
+        "code": "DEGRADED_CROSS_DIAGRAM_ATTRIB",
+        "message": "Cross-diagram attribute(s) interrupt, catch preserved in annotated AST node for graceful sequence diagram rendering.",
+        "span": {
+          "start": 195,
+          "end": 250
+        }
+      },
+      {
+        "code": "DEGRADED_CROSS_DIAGRAM_ATTRIB",
+        "message": "Cross-diagram attribute(s) activityFinal preserved in annotated AST node for graceful sequence diagram rendering.",
+        "span": {
+          "start": 254,
+          "end": 274
+        }
+      }
+    ],
+    "title": "Cross-Diagram Compatibility (SMD & AD Attributes)"
+  },
+  "lifelines": [
+    {
+      "id": "Customer",
+      "name": "Customer",
+      "order": 0,
+      "role": "actor"
+    },
+    {
+      "id": "Portal",
+      "name": "Portal",
+      "order": 1,
+      "role": "boundary",
+      "swimlane": "BackOffice"
+    },
+    {
+      "id": "Worker",
+      "name": "Worker",
+      "order": 2,
+      "role": "control",
+      "swimlane": "BackOffice"
+    },
+    {
+      "id": "Ledger",
+      "name": "Ledger",
+      "order": 3,
+      "role": "database",
+      "swimlane": "BackOffice"
+    }
+  ],
+  "interactions": {
+    "i1": {
+      "id": "i1",
+      "guard": "",
+      "caller": "Customer",
+      "nature": "call",
+      "callee": "Portal",
+      "operation": "requestTransfer",
+      "inputs": [
+        "amount"
+      ],
+      "outputs": [],
+      "actions": "",
+      "label": "requestTransfer(amount)",
+      "label_length": 23
+    },
+    "i2": {
+      "id": "i2",
+      "guard": "",
+      "caller": "Portal",
+      "nature": "combined",
+      "callee": "Worker",
+      "operation": "checkCompliance",
+      "inputs": [
+        "amount"
+      ],
+      "outputs": [
+        "passed"
+      ],
+      "actions": "",
+      "label": "checkCompliance(amount): passed",
+      "label_length": 31
+    },
+    "i3": {
+      "id": "i3",
+      "guard": "",
+      "caller": "Portal",
+      "nature": "combined",
+      "callee": "Ledger",
+      "operation": "checkBalance",
+      "inputs": [
+        "amount"
+      ],
+      "outputs": [
+        "sufficient"
+      ],
+      "actions": "",
+      "label": "checkBalance(amount): sufficient",
+      "label_length": 32
+    },
+    "i4": {
+      "id": "i4",
+      "guard": "passed && sufficient",
+      "caller": "Portal",
+      "nature": "return",
+      "callee": "Customer",
+      "operation": "confirmTransfer",
+      "inputs": [],
+      "outputs": [
+        "txHash"
+      ],
+      "actions": "",
+      "label": "[passed && sufficient] confirmTransfer(): txHash",
+      "label_length": 48
+    }
+  },
+  "ast": {
+    "type": "sequence",
+    "mode": "strict",
+    "operator": ">>",
+    "explicit_frame": false,
+    "children": [
+      {
+        "type": "pseudo",
+        "kind": "initial",
+        "raw": "pseudo(initial)",
+        "span": {
+          "start": 0,
+          "end": 15
+        }
+      },
+      {
+        "type": "annotated",
+        "attributes": [
+          {
+            "name": "defer",
+            "category": "smd",
+            "raw": "defer(cancel)",
+            "args": [
+              "cancel"
+            ]
+          },
+          {
+            "name": "invariant",
+            "category": "smd",
+            "raw": "invariant(balance >= 0)",
+            "args": [
+              "balance >= 0"
+            ]
+          }
+        ],
+        "body": {
+          "type": "interaction",
+          "id": "i1",
+          "resolved": true,
+          "span": {
+            "start": 62,
+            "end": 64
+          }
+        },
+        "span": {
+          "start": 19,
+          "end": 65
+        }
+      },
+      {
+        "type": "annotated",
+        "attributes": [
+          {
+            "name": "swimlanes",
+            "category": "ad",
+            "raw": "swimlanes(FrontOffice, BackOffice)",
+            "args": [
+              "FrontOffice",
+              "BackOffice"
+            ]
+          },
+          {
+            "name": "inlane",
+            "category": "ad",
+            "raw": "inlane(BackOffice)",
+            "args": [
+              "BackOffice"
+            ]
+          }
+        ],
+        "body": {
+          "type": "sequence",
+          "mode": "strict",
+          "operator": ">>",
+          "explicit_frame": false,
+          "children": [
+            {
+              "type": "annotated",
+              "attributes": [
+                {
+                  "name": "fork",
+                  "category": "control",
+                  "raw": "fork"
+                }
+              ],
+              "body": {
+                "type": "combined_fragment",
+                "kind": "par",
+                "guard": null,
+                "operands": [
+                  {
+                    "guard": null,
+                    "body": {
+                      "type": "interaction",
+                      "id": "i2",
+                      "resolved": true,
+                      "span": {
+                        "start": 139,
+                        "end": 141
+                      }
+                    }
+                  },
+                  {
+                    "guard": null,
+                    "body": {
+                      "type": "interaction",
+                      "id": "i3",
+                      "resolved": true,
+                      "span": {
+                        "start": 146,
+                        "end": 148
+                      }
+                    }
+                  }
+                ],
+                "span": {
+                  "start": 138,
+                  "end": 149
+                }
+              },
+              "span": {
+                "start": 129,
+                "end": 150
+              }
+            },
+            {
+              "type": "annotated",
+              "attributes": [
+                {
+                  "name": "join",
+                  "category": "control",
+                  "raw": "join"
+                }
+              ],
+              "body": {
+                "type": "pseudo",
+                "kind": "choice",
+                "raw": "pseudo(choice, retry < 3)",
+                "span": {
+                  "start": 163,
+                  "end": 188
+                },
+                "args": [
+                  "retry < 3"
+                ]
+              },
+              "span": {
+                "start": 154,
+                "end": 189
+              }
+            }
+          ],
+          "span": {
+            "start": 128,
+            "end": 190
+          }
+        },
+        "span": {
+          "start": 69,
+          "end": 191
+        }
+      },
+      {
+        "type": "annotated",
+        "attributes": [
+          {
+            "name": "interrupt",
+            "category": "ad",
+            "raw": "interrupt(timeout)",
+            "args": [
+              "timeout"
+            ]
+          },
+          {
+            "name": "catch",
+            "category": "ad",
+            "raw": "catch(TimeoutError)",
+            "args": [
+              "TimeoutError"
+            ]
+          }
+        ],
+        "body": {
+          "type": "combined_fragment",
+          "kind": "alt",
+          "guard": null,
+          "operands": [
+            {
+              "guard": null,
+              "body": {
+                "type": "interaction",
+                "id": "i4",
+                "resolved": true,
+                "span": {
+                  "start": 240,
+                  "end": 242
+                }
+              }
+            },
+            {
+              "guard": null,
+              "body": {
+                "type": "terminal",
+                "kind": "continue",
+                "symbol": "C",
+                "span": {
+                  "start": 247,
+                  "end": 248
+                }
+              }
+            }
+          ],
+          "span": {
+            "start": 239,
+            "end": 249
+          }
+        },
+        "span": {
+          "start": 195,
+          "end": 250
+        }
+      },
+      {
+        "type": "annotated",
+        "attributes": [
+          {
+            "name": "activityFinal",
+            "category": "ad",
+            "raw": "activityFinal"
+          }
+        ],
+        "body": {
+          "type": "terminal",
+          "kind": "continue",
+          "symbol": "©",
+          "span": {
+            "start": 272,
+            "end": 273
+          }
+        },
+        "span": {
+          "start": 254,
+          "end": 274
+        }
+      }
+    ],
+    "span": {
+      "start": 0,
+      "end": 274
+    }
+  },
+  "layout_hints": {
+    "max_label_length": 48,
+    "pair_spacings": [
+      {
+        "from": "Customer",
+        "to": "Portal",
+        "max_label_length": 48
+      },
+      {
+        "from": "Portal",
+        "to": "Worker",
+        "max_label_length": 31
+      },
+      {
+        "from": "Portal",
+        "to": "Ledger",
+        "max_label_length": 32
+      }
+    ],
+    "has_weak_sequencing": false,
+    "has_strict_sequencing": true,
+    "max_fragment_depth": 1
+  }
+}

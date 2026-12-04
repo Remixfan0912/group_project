@@ -1,0 +1,24 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T015238Z-P18-fef5889160",
+  "event_type": "final_candidate",
+  "group_id": "G01",
+  "person_id": "P18",
+  "created_at": "2026-12-04T01:52:38.202567Z",
+  "related_events": [
+    "E-20261204T015231Z-P18-0486b834ec"
+  ],
+  "canonical_commit": "5cf85d5a43519549eb3d7314f8c4afb34aefd8e2",
+  "candidate_report_path": ".group/final/candidate.md",
+  "test_evidence": [
+    "E-20261204T015231Z-P18-0486b834ec"
+  ],
+  "known_issues": [
+    "Optional SVG/PNG export from CLI requires a local Java runtime and PlantUML JAR; automated unittest coverage verifies schema v1.0 conformance, PlantUML syntax structure, and activation balance without requiring Java, while pre-rendered SVG/PNG examples are committed under examples/ for human visual inspection.",
+    "Module 2 (C-anthony-686b74da6f) was peer-reviewed by P18 (concerns resolved in C-P18-7e9cfa8460); Module 1 and Module 3 changes by P18 were self-verified and integrated on main without a separate P17 review because P17 had no branch or review events for this assignment."
+  ],
+  "report_sha256": "44b605704cf3d80b35611d9775c4db841bd8ac016ab9b8b83bb72760917bb35c",
+  "dispositions": {},
+  "human_evidence": [],
+  "evidence_mode": "real"
+}

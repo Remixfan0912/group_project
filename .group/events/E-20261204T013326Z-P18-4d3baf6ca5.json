@@ -1,0 +1,26 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T013326Z-P18-4d3baf6ca5",
+  "event_type": "review",
+  "group_id": "G01",
+  "person_id": "P18",
+  "created_at": "2026-12-04T01:33:26.341579Z",
+  "related_events": [
+    "E-20261127T085734Z-anthony-d466859e14"
+  ],
+  "change_id": "C-anthony-686b74da6f",
+  "verdict": "accept_with_changes",
+  "summary": "Inspected renderer.py, theme.puml, and examples against schema.json v1.0 and parser.py (e850b07). Clean stdlib-only implementation with full coverage of all 8 AST node types, all 10 combined fragments, strict/seq framing, PlantUML/Creole escaping, and sandboxed JAR export. Verified 9 cross-module parser->renderer cases without errors. Requesting dedicated renderer unit tests and minor activation/edge-case cleanup.",
+  "issues": [
+    "Missing automated tests for renderer.py: branch validation only ran 2 setup tests (tests/test_setup.py); add unit tests covering AST nodes, fragments, escaping, activations, and error paths.",
+    "Minor activation asymmetry: top-level call interactions without a matching return leave activate open at diagram end, whereas single-operand fragments drain unclosed calls at end.",
+    "Minor edge case: nature='combined' with empty operation and non-empty outputs emits the output label on both call and return arrows; optional Lifeline.swimlane is currently unused."
+  ],
+  "tests_run": [
+    "Cross-module smoke test: parsed 9 expressions covering all 8 AST node types, 10 CF kinds, strict/seq, cross-diagram attributes, terminals-only, and unresolved interactions with parser.py (e850b07) and rendered via renderer.py (fd1f5ff); all 9 succeeded."
+  ],
+  "inspected_commit": "fd1f5ff03c542bcac546c012eb3d2d21592ad581",
+  "evidence": [
+    "Inspected exact commit fd1f5ff03c542bcac546c012eb3d2d21592ad581 (renderer.py, theme.puml, examples/*.puml); zero file overlap with parser-ast branch."
+  ]
+}

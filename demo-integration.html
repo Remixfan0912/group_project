@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sequence Diagram Integration Test</title>
+
+    <style>
+        body {
+            margin: 24px;
+            background: white;
+            color: black;
+            font-family: Arial, sans-serif;
+        }
+
+        svg {
+            border: 1px solid #ccc;
+            background: white;
+            max-width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Sequence Diagram Integration Test</h1>
+
+    <p id="status">Loading...</p>
+
+    <svg id="diagram"></svg>
+
+    <script type="module">
+
+        import { renderSequenceDiagram }
+            from './src/sequenceRenderer.js';
+
+        const svg = document.getElementById('diagram');
+        const status = document.getElementById('status');
+
+        async function loadJson(path) {
+
+            const response = await fetch(path);
+
+            if (!response.ok) {
+                throw new Error(`Cannot load ${path}`);
+            }
+
+            return response.json();
+        }
+
+        async function main() {
+
+            const model = await loadJson(
+                './src/parser/diagram-output.json'
+            );
+
+            const layout = await loadJson(
+                './layout-sample.json'
+            );
+
+            const result = renderSequenceDiagram(
+                svg, model, layout
+            );
+
+        status.textContent =
+            `PASS: ${result.lifelineCount} lifelines, ` +
+            `${result.messageCount} messages, ` +
+            `${result.activationCount} activations, ` +
+            `${result.fragmentCount} fragments, ` +
+            `${result.referenceCount} references rendered`;
+        }
+
+        main().catch(error => {
+            status.textContent = `FAIL: ${error.message}`;
+            console.error(error);
+        });
+
+    </script>
+
+</body>
+</html>

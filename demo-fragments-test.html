@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fragment Integration Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 28px;
+            background: white;
+            color: black;
+        }
+
+        svg {
+            border: 1px solid #ccc;
+            display: block;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Fragment Integration Test</h1>
+<p id="status">Loading...</p>
+
+<svg id="diagram" width="1000" height="1100"></svg>
+
+<script type="module">
+
+    import { renderFrames } from './src/fragmentAdapter.js';
+
+    const svg = document.getElementById('diagram');
+    const status = document.getElementById('status');
+
+    const operators = [
+        'PAR',
+        'OPT',
+        'BREAK',
+        'CRITICAL',
+        'NEG',
+        'ASSERT',
+        'IGNORE',
+        'CONSIDER',
+        'STRICT',
+        'SEQ'
+    ];
+
+    const model = {
+        name: 'Combined Fragment Test',
+        fragments: [],
+        references: [],
+        rootElementIds: []
+    };
+
+    const layout = {
+        diagramFrame: {
+            x: 15,
+            y: 15,
+            width: 970,
+            height: 1070
+        },
+        fragments: {},
+        references: {}
+    };
+
+    operators.forEach((type, index) => {
+
+        const id = `F${index + 1}`;
+
+        const x = 40 + (index % 2) * 470;
+        const y = 60 + Math.floor(index / 2) * 200;
+
+        const multiple = [
+            'PAR', 'STRICT', 'SEQ'
+        ].includes(type);
+
+        const guarded = [
+            'OPT', 'BREAK', 'ASSERT'
+        ].includes(type);
+
+        const operands = [
+            {
+                guard: guarded ? 'x > 0' : null,
+                elementIds: []
+            }
+        ];
+
+        if (multiple) {
+            operands.push({
+                guard: null,
+                elementIds: []
+            });
+        }
+
+        model.fragments.push({
+            id,
+            type,
+            attributes: {},
+            operands
+        });
+
+        model.rootElementIds.push(id);
+
+        layout.fragments[id] = {
+            x,
+            y,
+            width: 450,
+            height: 170,
+            dividers: multiple ? [y + 85] : [],
+            guards: guarded
+                ? [{ x: x + 15, y: y + 45 }]
+                : []
+        };
+
+        if (type === 'IGNORE' || type === 'CONSIDER') {
+
+            layout.fragments[id].messages = [
+                'i1', 'i2'
+            ];
+
+            layout.fragments[id].messageList = {
+                x: x + 15,
+                y: y + 50
+            };
+        }
+    });
+
+    try {
+
+        const result = renderFrames(svg, model, layout);
+
+        if (result.fragmentCount !== operators.length) {
+            throw new Error('Incorrect fragment count');
+        }
+
+        status.textContent =
+            `PASS: ${result.fragmentCount}/10 fragments rendered`;
+
+    } catch (error) {
+
+        status.textContent = `FAIL: ${error.message}`;
+        console.error(error);
+    }
+
+</script>
+
+</body>
+</html>

@@ -159,3 +159,13 @@ python -m unittest discover -s tests -v
 ├── examples/                # 實際渲染範例 (.puml / .svg / .png 與 examples/svg/ 原生 SVG)
 └── tests/                   # unittest 自動化測試套件
 ```
+
+---
+
+## Group C 交接整合模組（`handoff/group-c-to-b`）
+
+本專案已合併來自 Group C（`https://github.com/chiahonglin1124-cyber/UML-Sequence-Renderer.git`，分支 `handoff/group-c-to-b` @ `daf0387`）的跨組交接內容，保留 Group B 作為應用程式與解析器基底，並納入 Group C 的 SVG 輔助模組、範例與交接規格：
+
+- **交接規格文件**：`docs/group-c-handoff/assignment.md`（含中英文分工圖 `docs/group-c-handoff/images/`）
+- **可選用 SVG 輔助模組**：`src/messageArrows.js`、`src/fragments.js`、`src/frames.js`、`src/validation.js`、`src/layoutAdapter.js`、`src/fragmentAdapter.js`、`src/sequenceRenderer.js`、`basicGraphics.js`
+- **Group C 參考測試與展示**：`basicGraphics.test.js`、`demo-*.html`、`tests/test-*.html`、`layout-*.json`、`src/parser/`（Java 參考實作）

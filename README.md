@@ -1,129 +1,135 @@
-# Pretty Sequence Diagrams Generator (Group B)
+# UML/SysML Sequence Diagram Renderer & Process Algebra Compiler (Group B)
 
-一個零外部 Python 依賴的自動化編譯與視覺化管線（Pipeline），將基於 **Structure-Behavior Coalescence (SBC)** 理論的 **修訂版行程代數（Revised Process Algebra）** 與 **8 欄位受保護交互表（Guarded Interaction Table, GIT）**，編譯為標準化中間 AST JSON（`schema.json` v1.0），並渲染為美觀、防重疊且符合 UML/SysML 標準的 **Sequence Diagrams（循序圖）**。
-
----
-
-## 系統架構（Three-Stage Compiler Pipeline）
-
-![Pipeline Architecture](examples/pipeline-architecture.svg)
-
-1. **Module 1 — Parser & AST Builder（`parser.py`、`schema.json`）**
-   - 實作純 Python 標準函式庫遞迴下降解析器，支援完整 Revised Process Algebra 語法。
-   - 支援 JSON、Markdown 表格、CSV 與 Python 8-tuple / dict 多格式 GIT 載入（同時相容英文與希臘字母欄位 `C, Ξ, N, Γ, Λ, Θ_in, Θ_out, Π`）。
-   - 自動依呼叫流向由左至右排序生命線（減少箭頭交叉），並預先計算 `label`、`label_length` 與 `layout_hints`（`pair_spacings`、最大嵌套深度等）。
-2. **Module 2 — Layout & Pretty Renderer（`renderer.py`、`theme.puml`）**
-   - 讀取 `schema.json` v1.0 中間 JSON，輸出自包含（self-contained）美化主題 PlantUML 腳本，並支援透過本機 PlantUML JAR 在沙盒模式（`PLANTUML_SECURITY_PROFILE=SANDBOX`）匯出高解析度 SVG 與 PNG。
-   - 內建動態 `Padding` 計算、長標籤 54 字元自動換行、PlantUML/Creole 特殊字元安全跳脫（`<U+XXXX>`）、激活條（Activation Bars）平衡管理與多層嵌套複合片段繪製。
-3. **Module 3 — End-to-End Pipeline & Test Suite（`main.py`、`test_cases/`、`tests/`）**
-   - 透過 `main.py` 一鍵串接 `parser.py` → `renderer.py`，支援單一案例、批次編譯整個 `test_cases/` 與直接輸入表達式＋GIT 表格。
+一個零外部依賴的 **瀏覽器原生 UML 2.5.1 循序圖渲染器（HTML + JavaScript + SVG）** 搭配 **SBC 修訂版行程代數（Revised Process Algebra）解析器與 8 欄位 GIT 管線**。
 
 ---
 
-## 視覺輸出展示
+## 核心特色（對齊 UML 2.5.1 與課程大系統規格）
 
-以下為 `test_cases/01_login_retry.json` 經由本管線編譯生成的實際循序圖（涵蓋嚴格順序 `>>`、`loop(1, 3)[retry]`、`opt[valid]`、`alt`、`ref`、`raise`、激活條與 Transition Action 註記）：
-
-![Login and Retry Sequence Diagram](examples/login-sequence.svg)
-
----
-
-## 語法與功能涵蓋表
-
-| 類別 | 支援語法 / 功能 | AST / 視覺呈現 |
-| :--- | :--- | :--- |
-| **嚴格與寬鬆順序** | `>>`、`.`、`strict`、`(strict: ...)`、`seq`、`(seq: ...)` | `SequenceNode`（區分 `strict` / `weak` 與 `explicit_frame`，渲染 `group strict` / `group seq`） |
-| **分支與平行** | `alt`（含 `[guard] expr`）、`par` | `CombinedFragmentNode`（`alt` / `par` 多分區虛線框） |
-| **複合片段（`CFtype`）** | `neg`、`critical`、`opt[cond]`、`break[cond]`、`assert[cond]`、`ignore[i, ...]`、`consider[i, ...]`、`loop(min, max)[cond]`（支援 `*` 無上限） | 完整嵌套 `CombinedFragmentNode` 與 PlantUML 原生／`group` 框線 |
-| **終止、引用與事件** | `0`、`◉`、`C`、`©`、`ref A`、`raise[name]` | `TerminalNode`、`RefNode`（`ref over ...`）、`RaiseNode` |
-| **跨圖相容屬性** | `([attribs]: expr)` 含 `SMDattrib`（`defer`、`invariant`）、`ADattrib`（`swimlanes`、`inlane`、`interrupt`、`catch`、`activityFinal`）、`fork`、`join`、`pseudo(...)` | `AnnotatedNode` / `PseudoNode`，自動記錄 `DEGRADED_CROSS_DIAGRAM_ATTRIB` 警告並以註記優雅降級呈現 |
-| **GIT 8 欄位** | $(C, \Xi, N, \Gamma, \Lambda, \Theta_{in}, \Theta_{out}, \Pi)$，`N ∈ {call, return, combined}` | 實線呼叫箭頭、虛線返回箭頭、`combined` 呼叫＋返回對、自動激活條與 `Action:` 註記 |
+- **純瀏覽器原生 SVG 渲染（`web/index.html`）**：零後端、零 Java 依賴，於瀏覽器直接輸入 Process Algebra 與 GIT JSON 即時繪製可縮放向量 SVG 並支援一鍵匯出 `.svg`。
+- **出版級純白底黑線風格**：嚴格採用純白背景（`#FFFFFF`）與純黑線條／文字／箭頭（`#000000`），無彩色裝飾、漸層或陰影，文字具備白色外框防遮擋。
+- **完整 8 種 UML 2.5.1 訊息箭頭**：支援 `synchronous`（實線實心箭頭）、`asynchronous`（實線空心箭頭）、`reply`（虛線空心箭頭）、`self`（自呼叫迴折）、`create`（虛線指向動態新建物件標頭）、`destroy`（生命線終點 `X`）、`found`（實心圓起點）與 `lost`（實心圓終點），並同時支援左→右與右→左。
+- **版面配置與繪圖解耦（外部介面友善）**：支援透過 `external_layout` 接收外部系統決定的生命線順序（`lifeline_order`）、精確水平座標（`lifeline_x`）、外層 `sd <title>` 外框（`show_diagram_frame`）、明確激活區間（`activations`，含多層嵌套 `level`，未提供時絕不自行捏造）與註記（`notes`）。
+- **完整 SD 行程代數語法**：支援 `>>`、`.`、`strict`、`seq`、`alt`（含 `s1 alt [c1, c2] s2` 與 `[c1] s1 alt [c2] s2`）、`par`、`opt[cond]`、`loop(max)` / `loop(min, max)[cond]`、`break[cond]`、`critical`、`neg`、`assert[cond]`、`ignore[i, ...]`、`consider[i, ...]`、`ref A`、`raise[name]`、`0`/`◉`/`C`/`©`。
 
 ---
 
-## 快速開始（CLI 使用方式）
+## 出版級黑白 SVG 視覺成果
 
-需要 **Python 3.10+**（核心解析與 PlantUML 生成皆零外部依賴；若要匯出 SVG/PNG 圖片，另需本機安裝 Java 與 PlantUML JAR）。
+### 1. 全 8 種 UML 2.5.1 訊息箭頭總覽（`examples/bw-all-8-arrows.svg`）
+![All 8 UML 2.5.1 Message Styles](examples/bw-all-8-arrows.svg)
 
-### 1. 一鍵編譯測試案例（`main.py`）
+### 2. 外部生命線排序與嵌套激活條（`examples/bw-external-layout.svg`）
+![External Lifeline Order and Nested Activations](examples/bw-external-layout.svg)
+
+### 3. 完整行程代數流程：`alt [ok, not ok]` + `loop(1, 3)[retry]` + `opt[valid]` + `ref`（`examples/bw-login-retry.svg`）
+![Login and Retry Flow (Monochrome SVG)](examples/bw-login-retry.svg)
+
+---
+
+## 快速開始
+
+### A. 啟動瀏覽器原生 SVG 渲染器（推薦）
+
+在專案根目錄啟動任一靜態網頁伺服器（例如 Python 內建伺服器或 VS Code Live Server）：
+
 ```bash
-# 編譯單一測試案例並輸出 PlantUML 至標準輸出
+python -m http.server 8000
+```
+
+接著在瀏覽器開啟：
+- `http://localhost:8000/web/index.html`
+
+功能包含：
+- **6 組內建複雜展示案例**（全 8 種箭頭、外部順序與嵌套激活條、Login Retry、深度嵌套 Checkout、動態 Create/Destroy、長標籤雙向流程）。
+- **Swap External Lifeline Order** 按鈕：即時切換外部 `lifeline_order`，驗證繪圖層完全聽從外部版面決策。
+- **即貼即畫＋匯出 SVG**：可直接在左側編輯 Process Algebra、GIT JSON 與 `external_layout` JSON，縮放檢視並下載 `.svg`。
+
+### B. 供其他小組串接的 JavaScript ES Module API
+
+其他小組的解析器或排版引擎可直接匯入 `web/src/renderer.js`：
+
+```javascript
+import {
+  renderSequenceDiagram,
+  renderToSvgString,
+  drawLifeline,
+  drawActivation,
+  drawMessage,
+  drawSelfMessage,
+  drawCombinedFragment,
+  drawReference,
+  drawDiagramFrame,
+  drawNote,
+  getGatePosition
+} from "./web/src/renderer.js";
+
+// 直接傳入 Process Algebra + GIT + 外部版面配置（或預先解析好的 schema.json v1.0 物件）
+const { svg } = renderSequenceDiagram(document.getElementById("stage"), {
+  title: "Auth Flow",
+  expression: "i1 >> (i2 alt [ok, fail] i3)",
+  git: {
+    i1: { caller: "Client", nature: "call", callee: "Server", message_type: "synchronous", operation: "login", inputs: ["user"] },
+    i2: { caller: "Server", nature: "return", callee: "Client", message_type: "reply", outputs: ["token"] },
+    i3: { caller: "Server", nature: "return", callee: "Client", message_type: "reply", outputs: ["401"] }
+  },
+  external_layout: {
+    lifeline_order: ["Client", "Server"],
+    lifeline_x: { Client: 140, Server: 420 },
+    show_diagram_frame: true,
+    activations: [{ lifeline: "Server", start: "i1", end: "i2", level: 0 }]
+  }
+});
+```
+
+### C. Python CLI 與 PlantUML 備援管線
+
+核心 Python 解析器與備援 PlantUML 管線同樣零外部套件依賴（Python 3.10+）：
+
+```bash
+# 編譯單一案例為 PlantUML
 python main.py --case test_cases/01_login_retry.json
 
-# 批次編譯 test_cases/ 全部案例，並同時儲存中間 AST JSON 與 .puml
+# 批次編譯 test_cases/ 並儲存 schema.json v1.0 中間 AST JSON
 python main.py --all-cases test_cases -o build/ --save-ast
 
-# 搭配本機 PlantUML JAR 額外匯出 SVG 與 PNG
-python main.py --all-cases test_cases -o build/ --save-ast --plantuml-jar /path/to/plantuml.jar
-
-# 直接傳入 Process Algebra 字串與 GIT 檔案（JSON / CSV / Markdown 皆可）
-python main.py --expr "i1 >> (opt[ok]: i2)" --git my_git.md --title "My Flow" -o my_flow.puml --ast-out my_flow.ast.json
-```
-
-### 2. 單獨呼叫各階段模組
-```bash
-# Stage 1: Process Algebra + GIT -> schema v1.0 AST JSON
-python parser.py --expr "i1 >> (opt[ok]: i2)" --git my_git.json --title "Demo" -o ast.json
-
-# Stage 2: schema v1.0 AST JSON -> PlantUML（可加 --plantuml-jar 匯出 SVG/PNG）
-python renderer.py ast.json -o diagram.puml
-```
-
-### 3. Python API 串接
-```python
-from main import run_pipeline
-
-git = {
-    "i1": ("", "Client", "call", "Server", "login", ["user", "pwd"], [], ""),
-    "i2": ("ok", "Server", "return", "Client", "issueToken", [], ["token"], ""),
-}
-ast_doc, plantuml_source = run_pipeline(
-    "i1 >> (opt[ok]: i2)",
-    git,
-    title="Simple Auth",
-)
+# 單獨執行 Stage 1 Parser（支援 JSON / CSV / Markdown GIT）
+python parser.py --expr "i1 >> (i2 alt [ok, err] i3)" --git my_git.md -o ast.json
 ```
 
 ---
 
-## 內建測試案例（`test_cases/`）
-
-| 案例檔案 | 驗證重點 |
-| :--- | :--- |
-| `test_cases/01_login_retry.json` | 登入重試流程：`>>`、`loop(1, 3)[retry]`、`opt[valid]`、帶條件 `alt`、`ref`、`raise`、三種互動性質與 `actions` |
-| `test_cases/02_nested_checkout_fragments.json` | 深度嵌套電商結帳：`strict`/`seq` 區分、`par`、`critical`、`break`、`assert`、`neg`、`ignore`、`consider`、`0`、`◉` |
-| `test_cases/03_long_labels_anti_overlap.json` | 5 條生命線、超長標籤（>70 字元）自動換行與動態間距、PlantUML/Creole 特殊字元跳脫 |
-| `test_cases/04_cross_diagram_compatibility.json` | `SMDattrib`（`defer`、`invariant`）、`ADattrib`（`swimlanes`、`inlane`、`interrupt`、`catch`、`activityFinal`）、`fork`/`join`、`pseudo(...)`、`C`/`©` |
-| `test_cases/05_edge_cases_degradation.json` | `.` 與 `strict` 關鍵字、`loop(0, *)`、無條件 `loop`/`opt`、自呼叫、空操作 `combined` 與未定義互動優雅降級 |
-
----
-
-## 執行自動化測試
+## 自動化測試驗證
 
 ```bash
+# 1. Python 測試套件（29 項：Schema 契約、Parser BNF、PlantUML Renderer、端對端管線）
 python -m unittest discover -s tests -v
-```
 
-測試套件涵蓋：
-- `tests/test_setup.py`：專案規格與協作中繼資料檢查
-- `tests/test_schema.py`：JSON Schema Draft 2020-12 完整性、內部 `$ref` 與內嵌範例檢查
-- `tests/test_parser.py`：全語法遞迴下降解析、多格式 GIT 載入、生命線排序、排版提示與錯誤回報
-- `tests/test_renderer.py`：全 AST 節點與複合片段渲染、激活條平衡、字元跳脫、邊界與錯誤處理
-- `tests/test_pipeline.py`：全部 `test_cases/*.json` 端對端編譯、`schema.json` 契約驗證與 PlantUML 結構平衡驗證
+# 2. 瀏覽器 SVG 渲染器與 JS 解析器測試（6 項：純黑白規範、8 種箭頭、外部座標、嵌套激活條、BNF、Gate）
+node --test tests/test_web_renderer.mjs
+```
 
 ---
 
-## 專案結構與協作分工
+## 專案結構
 
 ```text
 .
-├── assignment.md            # 小組專題規格
-├── schema.json              # Module 1 -> Module 2 標準中間 JSON Schema (v1.0)
-├── parser.py                # Module 1: 遞迴下降解析器、GIT 載入器與生命線排序 (P18)
-├── renderer.py              # Module 2: PlantUML 美化渲染器與 SVG/PNG 匯出 (anthony)
-├── theme.puml               # Module 2: 客製化視覺主題樣式 (anthony)
-├── main.py                  # Module 3: 前後端端對端管線與 CLI 入口
-├── test_cases/              # Module 3: 5 組多層嵌套、防重疊、跨圖與邊界測試案例
-├── examples/                # 實際渲染範例 (.puml / .svg / .png)
-└── tests/                   # unittest 自動化測試套件
+├── web/
+│   ├── index.html                  # 純瀏覽器 UML 2.5.1 循序圖檢視與展示網頁
+│   └── src/
+│       ├── paParser.js             # 瀏覽器端 Revised Process Algebra + GIT 解析器
+│       ├── svgPrimitives.js        # 純黑白 UML 2.5.1 SVG 繪圖原語（與排版解耦）
+│       ├── layout.js               # 外部版面配置與預設座標解析器
+│       ├── renderer.js             # 對外統一 API（瀏覽器 DOM + Headless SVG 字串）
+│       ├── demos.js                # 6 組完整展示案例
+│       └── app.js                  # 靜態預覽器 UI 控制（縮放、案例切換、匯出 SVG）
+├── schema.json                     # 標準中間 AST & 外部版面 JSON Schema (v1.0)
+├── parser.py                       # Python 遞迴下降解析器與多格式 GIT 載入器
+├── renderer.py                     # Python PlantUML 渲染器（選用備援後端）
+├── theme.puml                      # PlantUML 樣式主題
+├── main.py                         # Python 端對端 CLI 入口
+├── test_cases/                     # 5 組多層嵌套與邊界測試案例
+├── examples/                       # 預先產出的黑白 SVG 與 PlantUML 範例
+└── tests/                          # Python unittest + Node.js 自動化測試
 ```

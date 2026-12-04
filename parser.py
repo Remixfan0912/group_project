@@ -45,6 +45,9 @@ COMBINED_FRAGMENT_KINDS = frozenset(
 )
 FRAMED_SEQUENCE_KINDS = frozenset({"strict", "seq"})
 VALID_NATURES = frozenset({"call", "return", "combined"})
+VALID_MESSAGE_TYPES = frozenset(
+    {"synchronous", "asynchronous", "reply", "self", "create", "destroy", "found", "lost"}
+)
 VALID_LIFELINE_ROLES = frozenset(
     {"participant", "actor", "boundary", "control", "entity", "database"}
 )
@@ -211,13 +214,18 @@ def _normalize_git_entry(interaction_id: str, raw: Any) -> dict[str, Any]:
     if not iid:
         raise ParseError("GIT interaction id must be a non-empty string")
 
+    message_type_raw = ""
+    self_side_raw = ""
     if isinstance(raw, (list, tuple)):
-        if len(raw) != 8:
+        if len(raw) not in (8, 9):
             raise ParseError(
-                f"GIT tuple for '{iid}' must have exactly 8 fields "
-                f"(C, Xi, N, Gamma, Lambda, Theta_in, Theta_out, Pi); got {len(raw)}"
+                f"GIT tuple for '{iid}' must have 8 fields "
+                f"(C, Xi, N, Gamma, Lambda, Theta_in, Theta_out, Pi) "
+                f"or 9 fields (+ message_type); got {len(raw)}"
             )
-        guard_raw, caller_raw, nature_raw, callee_raw, op_raw, in_raw, out_raw, act_raw = raw
+        guard_raw, caller_raw, nature_raw, callee_raw, op_raw, in_raw, out_raw, act_raw = raw[:8]
+        if len(raw) == 9:
+            message_type_raw = raw[8]
     elif isinstance(raw, Mapping):
         guard_raw = _pick_field(raw, ("guard", "C", "condition"), "")
         caller_raw = _pick_field(raw, ("caller", "Xi", "xi", "Ξ", "from", "source"), "")
@@ -231,6 +239,8 @@ def _normalize_git_entry(interaction_id: str, raw: Any) -> dict[str, Any]:
             raw, ("outputs", "Theta_out", "theta_out", "Θ_out", "Θout", "out", "return"), []
         )
         act_raw = _pick_field(raw, ("actions", "Pi", "pi", "Π", "action", "code"), "")
+        message_type_raw = _pick_field(raw, ("message_type", "arrow", "style"), "")
+        self_side_raw = _pick_field(raw, ("self_side", "side"), "")
     else:
         raise ParseError(
             f"Unsupported GIT entry format for '{iid}': expected dict or 8-tuple"
@@ -240,7 +250,11 @@ def _normalize_git_entry(interaction_id: str, raw: Any) -> dict[str, Any]:
     if guard in ("-", "∅"):
         guard = ""
     caller = str(caller_raw or "").strip()
+    if caller in ("-", "∅", "*"):
+        caller = ""
     callee = str(callee_raw or "").strip()
+    if callee in ("-", "∅", "*"):
+        callee = ""
     nature = str(nature_raw or "call").strip().lower()
     operation = str(op_raw or "").strip()
     if operation in ("-", "∅"):
@@ -250,24 +264,44 @@ def _normalize_git_entry(interaction_id: str, raw: Any) -> dict[str, Any]:
     actions = str(act_raw or "").strip()
     if actions in ("-", "∅"):
         actions = ""
+    message_type = str(message_type_raw or "").strip().lower()
+    self_side = str(self_side_raw or "").strip().lower()
 
-    if not caller:
-        raise ParseError(f"GIT entry '{iid}' is missing required caller (Xi)")
-    if not callee:
-        raise ParseError(f"GIT entry '{iid}' is missing required callee (Gamma)")
     if nature not in VALID_NATURES:
         raise ParseError(
             f"GIT entry '{iid}' has invalid nature '{nature}'; "
             f"expected one of {sorted(VALID_NATURES)}"
         )
+    if message_type and message_type not in VALID_MESSAGE_TYPES:
+        raise ParseError(
+            f"GIT entry '{iid}' has invalid message_type '{message_type}'; "
+            f"expected one of {sorted(VALID_MESSAGE_TYPES)}"
+        )
+    if not message_type:
+        if not caller and callee:
+            message_type = "found"
+        elif caller and not callee:
+            message_type = "lost"
+        elif caller and caller == callee:
+            message_type = "self"
+        elif nature == "return":
+            message_type = "reply"
+        else:
+            message_type = "synchronous"
+
+    if message_type != "found" and not caller:
+        raise ParseError(f"GIT entry '{iid}' is missing required caller (Xi)")
+    if message_type != "lost" and not callee:
+        raise ParseError(f"GIT entry '{iid}' is missing required callee (Gamma)")
 
     label = format_interaction_label(guard, operation, inputs, outputs, nature=nature)
-    return {
+    entry: dict[str, Any] = {
         "id": iid,
         "guard": guard,
         "caller": caller,
         "nature": nature,
         "callee": callee,
+        "message_type": message_type,
         "operation": operation,
         "inputs": inputs,
         "outputs": outputs,
@@ -275,6 +309,9 @@ def _normalize_git_entry(interaction_id: str, raw: Any) -> dict[str, Any]:
         "label": label,
         "label_length": len(label),
     }
+    if self_side in ("left", "right"):
+        entry["self_side"] = self_side
+    return entry
 
 
 def _parse_markdown_git_table(text: str) -> list[dict[str, str]]:
@@ -684,9 +721,30 @@ class _RecursiveDescentParser:
         operands: list[dict[str, Any]] = [{"guard": first_guard, "body": first_node}]
         start = first_node["span"]["start"]
         end = first_node["span"]["end"]
+        shared_conds: list[str] = []
+
         while self._peek().kind == "KW_ALT":
             self._advance()
+            # Support BNF: s 'alt' '[' cond, cond ']' s { 'alt' s }*
+            if (
+                len(operands) == 1
+                and first_guard is None
+                and self._peek().kind == "BRACKET"
+                and self._peek(1).kind != "COLON"
+            ):
+                candidate = _split_top_level(self._peek().value, ",")
+                if len(candidate) >= 2:
+                    self._advance()
+                    shared_conds = candidate
+                    operands[0]["guard"] = shared_conds[0]
+                    branch_node = self._parse_par()
+                    operands.append({"guard": shared_conds[1], "body": branch_node})
+                    end = branch_node["span"]["end"]
+                    continue
+
             branch_guard, branch_node = self._parse_guarded_branch()
+            if branch_guard is None and len(operands) < len(shared_conds):
+                branch_guard = shared_conds[len(operands)]
             operands.append({"guard": branch_guard, "body": branch_node})
             end = branch_node["span"]["end"]
 
@@ -1061,16 +1119,24 @@ class _RecursiveDescentParser:
             self._advance()
             return None, None
 
-        loop_min = self._parse_non_negative_int()
+        if first_tok.kind == "STAR":
+            self._advance()
+            self._expect("RPAREN", "closing ')' for loop bounds")
+            return None, "*"
+
+        first_val = self._parse_non_negative_int()
         if self._peek().kind == "COMMA":
             self._advance()
+            loop_min: int | None = first_val
             if self._peek().kind == "STAR":
                 self._advance()
                 loop_max: int | str | None = "*"
             else:
                 loop_max = self._parse_non_negative_int()
         else:
-            loop_max = loop_min
+            # Per revised BNF: 'loop' '(' { min ',' }? max ')' -> single value is max.
+            loop_min = None
+            loop_max = first_val
 
         self._expect("RPAREN", "closing ')' for loop bounds")
         if isinstance(loop_max, int) and loop_min is not None and loop_max < loop_min:
@@ -1172,8 +1238,9 @@ def order_lifelines(
     interactions: Mapping[str, Mapping[str, Any]],
     lifeline_roles: Mapping[str, str] | None = None,
     swimlane_hints: Mapping[str, str] | None = None,
+    external_layout: Mapping[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
-    """Order lifelines left-to-right based on caller -> callee flow to reduce crossings."""
+    """Order lifelines left-to-right, honoring externally supplied order/coordinates when given."""
     referenced_ids = _collect_interaction_ids(ast)
     first_seen: dict[str, int] = {}
     outgoing: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
@@ -1182,7 +1249,7 @@ def order_lifelines(
 
     def register_participant(pid: str) -> None:
         nonlocal seen_counter
-        if pid not in first_seen:
+        if pid and pid not in first_seen:
             first_seen[pid] = seen_counter
             seen_counter += 1
 
@@ -1204,25 +1271,37 @@ def order_lifelines(
             # A return flows back from callee-of-original-call to original caller.
             register_participant(callee)
             register_participant(caller)
-            if callee != caller:
+            if caller and callee and callee != caller:
                 outgoing[callee][caller] += 1
                 incoming_count[caller] += 1
         else:
             register_participant(caller)
             register_participant(callee)
-            if caller != callee:
+            if caller and callee and caller != callee:
                 outgoing[caller][callee] += 1
                 incoming_count[callee] += 1
+
+    ext = external_layout or {}
+    ext_order = ext.get("lifeline_order") or []
+    ext_x = ext.get("lifeline_x") or {}
+    for pid in ext_order:
+        register_participant(str(pid))
 
     all_ids = list(first_seen.keys())
     if not all_ids:
         return []
 
-    # Start from root callers (lowest incoming call count, then earliest first_seen),
-    # expanding along strongest outgoing call edges (BFS/flow order).
     placed: list[str] = []
     placed_set: set[str] = set()
     remaining = set(all_ids)
+
+    # Strictly obey external lifeline_order first when supplied.
+    for pid in ext_order:
+        spid = str(pid)
+        if spid in remaining:
+            placed.append(spid)
+            placed_set.add(spid)
+            remaining.discard(spid)
 
     while remaining:
         roots = sorted(
@@ -1261,6 +1340,8 @@ def order_lifelines(
         }
         if pid in lanes:
             item["swimlane"] = lanes[pid]
+        if pid in ext_x and isinstance(ext_x[pid], (int, float)):
+            item["x"] = ext_x[pid]
         lifelines.append(item)
     return lifelines
 
@@ -1289,11 +1370,12 @@ def compute_layout_hints(
                     max_label_length = lbl_len
                 u = entry["caller"]
                 v = entry["callee"]
-                if order_map.get(u, 0) <= order_map.get(v, 0):
-                    key = (u, v)
-                else:
-                    key = (v, u)
-                pair_max[key] = max(pair_max.get(key, 0), lbl_len)
+                if u and v:
+                    if order_map.get(u, 0) <= order_map.get(v, 0):
+                        key = (u, v)
+                    else:
+                        key = (v, u)
+                    pair_max[key] = max(pair_max.get(key, 0), lbl_len)
         elif node_type == "sequence":
             if node["mode"] == "weak":
                 has_weak = True
@@ -1338,6 +1420,7 @@ def parse_process_algebra(
     *,
     title: str | None = None,
     lifeline_roles: Mapping[str, str] | None = None,
+    external_layout: Mapping[str, Any] | None = None,
     strict_git: bool = False,
 ) -> dict[str, Any]:
     """Parse a Revised Process Algebra expression + GIT table into schema.json v1.0 JSON."""
@@ -1358,6 +1441,7 @@ def parse_process_algebra(
         interactions,
         lifeline_roles=lifeline_roles,
         swimlane_hints=parser.swimlane_hints,
+        external_layout=external_layout,
     )
     layout_hints = compute_layout_hints(ast, interactions, lifelines)
 
@@ -1368,7 +1452,7 @@ def parse_process_algebra(
     if title is not None:
         metadata["title"] = title
 
-    return {
+    doc: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
         "metadata": metadata,
         "lifelines": lifelines,
@@ -1376,6 +1460,9 @@ def parse_process_algebra(
         "ast": ast,
         "layout_hints": layout_hints,
     }
+    if external_layout:
+        doc["external_layout"] = dict(external_layout)
+    return doc
 
 
 def _build_cli() -> argparse.ArgumentParser:

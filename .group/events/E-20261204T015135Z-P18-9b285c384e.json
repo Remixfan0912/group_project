@@ -1,0 +1,18 @@
+{
+  "protocol_version": "0.1",
+  "event_id": "E-20261204T015135Z-P18-9b285c384e",
+  "event_type": "finding",
+  "group_id": "G01",
+  "person_id": "P18",
+  "created_at": "2026-12-04T01:51:35.670907Z",
+  "related_events": [
+    "E-20261204T013326Z-P18-4d3baf6ca5"
+  ],
+  "summary": "Resolution recorded: All review concerns from E-20261204T013326Z-P18-4d3baf6ca5 were addressed in C-P18-7e9cfa8460 (commit 528a6a06b5c0193e08ff0833ee7d8331a7d6f547) and promoted to main: added dedicated unit tests in tests/test_renderer.py (7 tests) and end-to-end tests in tests/test_pipeline.py (4 tests), balanced top-level unclosed call activations in LIFO order in renderer.py, and fixed empty-operation combined call labels in renderer.py. Optional Lifeline.swimlane rendering remains a non-blocking future enhancement.",
+  "evidence": [
+    "Commit 528a6a06b5c0193e08ff0833ee7d8331a7d6f547 merged into main (75fe290edcab); unittest suite passes 28/28 tests including RendererUnitTests and EndToEndPipelineTests."
+  ],
+  "resolves_events": [
+    "E-20261204T013326Z-P18-4d3baf6ca5"
+  ]
+}
